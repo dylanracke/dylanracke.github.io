@@ -4,11 +4,13 @@ layout: default
 {%- assign summary = page.summary | strip -%}
 {%- assign status = page.status | strip -%}
 {%- assign role = page.role | strip -%}
-{%- assign outcome = page.outcome | strip -%}
 {%- assign cover = page.image | strip -%}
+{%- assign grp = page.group | strip -%}
+{%- assign early_title = site.data.home.early_title | default: "Early projects" -%}
 <article class="wrap project">
   <header class="project-head">
-    <p class="crumb"><a href="{{ '/#projects' | relative_url }}">Projects</a></p>
+    <p class="crumb"><a href="{{ '/#projects' | relative_url }}">Projects</a>
+      {%- if grp == "early" %} / <a href="{{ '/#early' | relative_url }}">{{ early_title }}</a>{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {%- if summary != "" %}
     <p class="lead">{{ summary }}</p>
@@ -20,11 +22,11 @@ layout: default
     <div><dt>Status</dt><dd>{% include status.html status=status %}</dd></div>
     {%- endif %}
     <div><dt>Year</dt><dd>{{ page.date | date: "%Y" }}</dd></div>
+    {%- if grp == "early" %}
+    <div><dt>Category</dt><dd><span class="badge">Early project</span></dd></div>
+    {%- endif %}
     {%- if role != "" %}
     <div class="wide"><dt>My role</dt><dd>{{ role }}</dd></div>
-    {%- endif %}
-    {%- if outcome != "" %}
-    <div class="wide"><dt>Outcome</dt><dd>{{ outcome }}</dd></div>
     {%- endif %}
     {%- if page.tools.size > 0 %}
     <div class="wide"><dt>Tools</dt><dd>{{ page.tools | join: ", " }}</dd></div>

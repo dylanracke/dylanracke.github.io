@@ -123,11 +123,11 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .projects thead th { padding: 12px 16px; background: var(--bar); color: var(--on-bar); font-size: 14px; font-weight: 600; text-align: left; }
 .projects thead th:first-child { border-top-left-radius: 5px; }
 .projects thead th:last-child { border-top-right-radius: 5px; }
-.projects thead th:nth-child(1) { width: 22%; }
-.projects thead th:nth-child(2) { width: 8%; }
-.projects thead th:nth-child(3) { width: 14%; }
-.projects thead th:nth-child(4) { width: 26%; }
-.projects thead th:nth-child(5) { width: 30%; }
+.projects thead th:nth-child(1) { width: 21%; }
+.projects thead th:nth-child(2) { width: 7%; }
+.projects thead th:nth-child(3) { width: 13%; }
+.projects thead th:nth-child(4) { width: 25%; }
+.projects thead th:nth-child(5) { width: 34%; }
 .projects tbody th, .projects tbody td { padding: 14px 16px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--hair); }
 .projects tbody tr:last-child th, .projects tbody tr:last-child td { border-bottom: 0; }
 .projects tbody th { font-weight: 700; }
@@ -141,6 +141,16 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .status-prototype .dot { background: linear-gradient(90deg, var(--bar) 50%, transparent 50%); }
 .status-in-progress .dot { border-style: dotted; }
 .status-planned .dot { border-style: dashed; }
+
+/* early projects: the same table, quieter. A project joins it with  group: "early"  in its file. */
+.early-section h2 { border-bottom-color: var(--hair); color: var(--graphite); }
+.projects.early thead th { background: var(--tint); color: var(--graphite); }
+.projects.early tbody td, .projects.early tbody th a { color: var(--graphite); }
+.projects.early tbody th a:hover { color: var(--bar-deep); }
+.projects.early .dot { border-color: var(--graphite); }
+.projects.early .status-complete .dot { background: var(--graphite); }
+.projects.early .status-prototype .dot { background: linear-gradient(90deg, var(--graphite) 50%, transparent 50%); }
+.badge { display: inline-block; padding: 1px 10px; border: 1px solid var(--hair); border-radius: 999px; background: var(--tint); color: var(--graphite); font-size: 14px; font-weight: 600; }
 
 /* ---------- footer ---------- */
 .contact { background: var(--bar); color: var(--on-bar); }

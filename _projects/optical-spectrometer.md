@@ -4,14 +4,16 @@ summary: "A team spectrometer for Maker Faire 2025, built to show the wavelength
 date: 2025-05-15
 status: "Prototype"
 role: "Arduino code, on a team of 3"
-outcome: "Built for $136, under the team's budget."
 tools:
   - "Arduino Uno"
-  - "Diffraction grating"
-  - "Servo"
-  - "Photoresistor"
   - "TFT LCD"
+  - "Photoresistor"
+  - "Servo"
+  - "Diffraction grating"
+  - "LED strip"
+  - "Razor blades"
   - "3D printing"
+  - "Soldering"
 links:
   - label: "Original write-up"
     url: "https://dylanracke.wordpress.com/maker-faire-2025/"
@@ -28,6 +30,19 @@ A spectrometer built by a team of 3 for Maker Faire 2025. It was built to show t
 3. A photoresistor measures how bright the light is.
 4. The Arduino Uno works out the servo angle from a wavelength formula and graphs the light level against wavelength on the LCD.
 5. A 3D-printed housing holds the parts.
+
+## Tools
+
+- **Arduino Uno:** runs the code. It reads the photoresistor, turns the servo, and draws the graph. The team started with an Elegoo board and switched to the Uno after compiling problems.
+- **TFT LCD:** shows the graph of light level against wavelength.
+- **Photoresistor:** measures how bright the light is. It was replaced three times.
+- **Servo:** moves the diffraction grating through the light.
+- **Diffraction grating:** separates the light into its colors.
+- **LED strip and razor blades:** the strip lights the sample, and the two blades form a narrow slit.
+- **3D printing:** the team printed the housing.
+- **Soldering:** fixed some of the hardware problems.
+- **Arduino libraries:** the code used 9. Fixing the Adafruit library versions on May 13 put a graph on the screen.
+- **AI tool:** the original write-up says the team used one to get around the compiling problem. It does not name the tool.
 
 ## My part
 
@@ -47,10 +62,3 @@ Plan the code before building, test each part early, and print a smaller, simple
 
 - Cost: the build came in at $136, under the team's budget.
 - The LCD showed a graph once the library versions were fixed, and the servo turned to the angles from the wavelength formula.
-
-<!--
-To strengthen this page, add:
-  1. A photo of the finished spectrometer (assets/img/optical-spectrometer/) and set "image:" above.
-  2. Your Arduino code on GitHub, linked in "links:" above.
-  3. One measurement: a light of known color or wavelength, and what the LCD showed for it.
--->

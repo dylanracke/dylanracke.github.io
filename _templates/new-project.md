@@ -1,10 +1,9 @@
 ---
 title: "Project name"
-summary: "One sentence that says what it is and what it does."
+summary: "One or two short sentences: what it is, what it does, and your part."
 date: 2026-12-21
 status: "In progress"
 role: "What you did, in a few words"
-outcome: "One short line with the result. Use a number only if you measured it."
 tools:
   - "Tool or part"
   - "Another tool or part"
@@ -25,10 +24,11 @@ HOW TO USE THIS FILE (delete this grey note after you read it)
 Notes
 - date: only the year is shown, but it also sets the order (newest first).
 - status: use Complete, Prototype, Design, In progress, or Planned.
-- outcome: this is the last column of the table on the home page. Keep it to one line.
-- tools: this is the Tools column of the table. Leave it as [] if you have none to list.
+- summary: this is the last column of the table on the home page and the first line under the title. Keep it under 150 characters.
+- tools: this is the Tools column of the table. List every tool, part, and program you used, then explain each one under the Tools heading below.
 - Delete "image" and "image_alt" if you have no photo yet.
 - To hide a project without deleting it, add a line: published: false
+- To list a project under "Early projects" instead of "Projects", add a line: group: "early"
 - Photos go in assets/img/ (for example assets/img/my-project/cover.jpg).
 - Phone photos contain your location. Run them through clean_images.py from the kit first.
 - Pasting code that has two curly braces in a row can break the whole site.
@@ -55,6 +55,11 @@ A block diagram works too. Write it like this and it turns into a picture:
 flowchart LR
   A[Sensor] --> B[Microcontroller] --> C[Motor]
 ```
+
+## Tools
+
+- **Tool name:** what you used it for.
+- **Another tool:** what you used it for.
 
 ## Results
 

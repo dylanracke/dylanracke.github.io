@@ -1,10 +1,9 @@
 ---
 title: "Digital Calendar in Java"
-summary: "A Java program that checks whether a date is valid and works out its day of the week."
+summary: "A Java program that checks whether a date is valid, finds leap years, and works out the day of the week."
 date: 2025-09-01
 status: "Complete"
 role: "Wrote the program"
-outcome: "Gives the day, date, and leap-year status for a date. No calendar grid."
 tools:
   - "Java"
 links:
@@ -18,6 +17,6 @@ For a date, it shows the day of the week, the date, and whether the year is a le
 
 I based the idea on a JavaScript digital calendar from Mobiscroll. The project taught me more about conditionals and objects in Java.
 
-<!--
-To strengthen this page, add your source code on GitHub and link it in "links:" above.
--->
+## Tools
+
+- **Java:** the whole program is written in Java. It uses formulas, conditionals, and objects to check dates and find the day of the week.

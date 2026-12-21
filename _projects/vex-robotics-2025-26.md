@@ -1,11 +1,10 @@
 ---
 title: "VEX Robotics Notebook"
-summary: "The digital engineering notebook for my high school's VEX V5 B-team (38535B) in 2025-26: meeting notes, brainstorming, and tournament results."
+summary: "The VEX V5 B-team's digital engineering notebook for 2025-26. I designed its theme and wrote the meeting notes."
 date: 2025-10-01
 status: "Complete"
 role: "Notebook design and documentation"
-outcome: "Revised the notebook theme for printing before the first tournament."
-tools: []
+tools: ["Trianglify"]
 links:
   - label: "Original write-up"
     url: "https://dylanracke.wordpress.com/vex-robotics-documentation/"
@@ -19,6 +18,10 @@ For the 2025-26 VEX V5 season I joined my high school's B-team to document its m
 - The first version had a dark navy center that would have used too much printer ink. I switched to a whiter theme with the school logo in the center.
 - Before the first tournament I added page numbers and reformatted pages.
 
+## Tools
+
+- **Trianglify:** a low-poly pattern generator. I used it to build the notebook's gradient with Delaunay triangulation.
+
 ## The copying rule
 
 A new REC Foundation rule prohibits copying other robots. I added detailed meeting notes and adjustment slides to show that our team had not copied another group.
@@ -26,10 +29,3 @@ A new REC Foundation rule prohibits copying other robots. I added detailed meeti
 ## What I learned
 
 How Delaunay triangulation works, and how to document progress clearly. Next time I would manage my time better and add entries as I go.
-
-<!--
-To strengthen this page, add:
-  1. A PDF of a few sample notebook pages (assets/docs/) and a screenshot of the final theme (set "image:" above).
-  2. If you wrote any of the robot's code, add it here with a link to the code on GitHub, and list the language in "tools:" above.
-  3. Do not show teammates' names or faces without their OK.
--->

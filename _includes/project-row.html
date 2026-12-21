@@ -1,5 +1,4 @@
 {%- assign p = include.project -%}
-{%- assign outcome = p.outcome | strip -%}
 {%- assign summary = p.summary | strip -%}
 {%- assign status = p.status | strip -%}
 <tr role="row">
@@ -7,5 +6,5 @@
   <td role="cell" class="c-year" data-label="Year">{{ p.date | date: "%Y" }}</td>
   <td role="cell" class="c-status" data-label="Status">{% include status.html status=status %}</td>
   <td role="cell" class="c-tools" data-label="Tools">{% if p.tools.size > 0 %}{{ p.tools | join: ", " }}{% else %}None listed{% endif %}</td>
-  <td role="cell" class="c-outcome" data-label="Outcome">{% if outcome != "" %}{{ outcome }}{% else %}{{ summary }}{% endif %}</td>
+  <td role="cell" class="c-summary" data-label="Summary">{{ summary }}</td>
 </tr>

@@ -8,6 +8,10 @@ title: Electrical engineering portfolio
 {%- assign interests = site.interests | strip -%}
 {%- assign seeking = site.seeking | strip -%}
 {%- assign everything = site.projects | sort: "date" | reverse -%}
+{%- assign main_projects = everything | where_exp: "p", "p.group != 'early'" -%}
+{%- assign early_projects = everything | where: "group", "early" -%}
+{%- assign early_title = site.data.home.early_title | default: "Early projects" -%}
+{%- assign early_note = site.data.home.early_note | default: "Earlier and smaller projects, newest first." -%}
 {%- assign chip = site.data.home.chip -%}
 {%- assign gh = site.github_username | default: site.github.repository_nwo | split: "/" | first | strip -%}
 {%- assign li = site.linkedin_url | strip -%}
@@ -135,11 +139,11 @@ title: Electrical engineering portfolio
           <th scope="col" role="columnheader">Year</th>
           <th scope="col" role="columnheader">Status</th>
           <th scope="col" role="columnheader">Tools</th>
-          <th scope="col" role="columnheader">Outcome</th>
+          <th scope="col" role="columnheader">Summary</th>
         </tr>
       </thead>
       <tbody role="rowgroup">
-        {%- for p in everything %}
+        {%- for p in main_projects %}
         {% include project-row.html project=p %}
         {%- endfor %}
       </tbody>
@@ -147,3 +151,28 @@ title: Electrical engineering portfolio
   </div>
   {%- endif %}
 </section>
+
+{%- if early_projects.size > 0 %}
+<section class="wrap section early-section" id="early">
+  <h2>{{ early_title }}</h2>
+  <p class="hint">{{ early_note }}</p>
+  <div class="table-wrap">
+    <table class="projects early" role="table" aria-label="{{ early_title | escape }}, newest first">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Project</th>
+          <th scope="col" role="columnheader">Year</th>
+          <th scope="col" role="columnheader">Status</th>
+          <th scope="col" role="columnheader">Tools</th>
+          <th scope="col" role="columnheader">Summary</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {%- for p in early_projects %}
+        {% include project-row.html project=p %}
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{%- endif %}

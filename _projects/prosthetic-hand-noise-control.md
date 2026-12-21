@@ -3,28 +3,63 @@ title: "Prosthetic Hand Noise Control"
 summary: "A MATLAB program that cleans a simulated muscle signal and turns it into open and close commands for a prosthetic hand."
 date: 2026-11-15
 status: "Complete"
-published: true
+published: true # set to false to hide this page
 role: "Individual project for Purdue's first-year engineering MATLAB course"
-outcome: "Turns a noisy simulated muscle signal into open and close commands, then scores itself against known squeezes."
 tools: ["MATLAB"]
 links: []
 ---
 
 A MATLAB program that takes a noisy, simulated muscle signal and decides when a prosthetic hand should open or close.
 
+<figure>
+  <img src="/assets/img/prosthetic-hand-noise-control/five-panel-figure.png" alt="Five plots on a dark background: a raw noisy signal with five red squeeze markers, the filtered signal, the signal envelope with two dashed threshold lines, the hand command matching the true squeezes, and a line chart of accuracy falling as noise rises.">
+  <figcaption>Figure 1. The program's five-panel figure for a noise level of 0.5, 5 squeezes, and a threshold level of 0.5. The envelope panel shows the close threshold (red dashed) and the open threshold (green dashed).</figcaption>
+</figure>
+
 ## The problem
 
-Prosthetic hands read the small electrical signal a muscle makes when it tightens. This signal is called EMG. Raw EMG is noisy, with sensor noise, a 60 Hz hum from wall power, and slow drift. It has to be cleaned before a device can act on it.
+Prosthetic hands read the small electrical signal a muscle makes when it tightens. This signal is called EMG (electromyography). Raw EMG is noisy, with sensor noise, a 60 Hz hum from wall power, and slow drift. It has to be cleaned before a device can act on it.
 
 ## How it works
 
 1. The program generates a fake EMG signal with noise, hum, drift, and bursts of activity at known times. The bursts stand in for squeezes.
 2. It filters the signal in the frequency domain with `fft` and `ifft`, keeping 20 to 450 Hz and removing the hum.
-3. It takes the absolute value and smooths the result with `movmean` to get an envelope.
+3. It takes the absolute value, so the negative swings count as signal, and smooths the result with `movmean` to get an envelope. The envelope is a smooth curve of how strong the signal is.
 4. Two thresholds decide the command. A higher one closes the hand and a lower one opens it. Using two keeps the output from flickering at high noise.
-5. It compares the commands with the known squeeze times and reports accuracy.
+5. It compares the commands with the known squeeze times and reports accuracy. Accuracy is the share of samples where the command matches the true squeeze.
 
-The user enters a noise level, a number of squeezes, and a threshold level. The program checks each entry and asks again if it is not valid. It reports accuracy, squeezes detected out of the total, extra close events, and a stress test across noise levels. It also draws a five-panel figure of the stages.
+The user enters a noise level, a number of squeezes, and a threshold level. The program checks each entry and asks again if it is not valid. It reports accuracy, squeezes detected out of the total, and extra close events. It also draws the five-panel figure of the stages.
+
+The program then runs a stress test. It repeats the whole process five times at each of seven noise levels, from 0.1 to 3, and averages the accuracy at each level.
+
+Some settings are fixed in the code: 2,000 samples per second, 10-second recordings, and a fixed random seed. The same inputs therefore always give the same result.
+
+I used a simulated signal because I had no EMG sensor, and accuracy can only be scored when the true squeeze times are known.
+
+## Tools
+
+- **MATLAB:** runs the whole program, from the simulated signal to the final figure.
+- **`fft` and `ifft`:** filter the signal by frequency. They are core MATLAB functions, so no extra toolbox is needed.
+- **`movmean`:** smooths the rectified signal into an envelope.
+- **`subplot` and `plot`:** draw the five-panel figure of the stages.
+
+## Results
+
+With a noise level of 0.5, 5 squeezes, and a threshold level of 0.5, the program scored 98.4% accuracy. It detected all 5 squeezes and produced no extra close events. The close threshold was 0.608 and the open threshold was 0.502. The program labels 95% or higher "Excellent".
+
+The stress test averages five simulated recordings at each noise level:
+
+| Noise level | Average accuracy |
+| --- | --- |
+| 0.1 | 98.2% |
+| 0.5 | 98.2% |
+| 1.0 | 97.7% |
+| 1.5 | 96.7% |
+| 2.0 | 92.8% |
+| 2.5 | 87.4% |
+| 3.0 | 82.1% |
+
+Accuracy stays near 98% up to a noise level of 1, then falls to 82.1% at a noise level of 3. All of this is simulated data.
 
 ## What went wrong
 
@@ -43,14 +78,3 @@ All of the data is simulated, and the filter was built for the noise I generated
 ## How I built it
 
 I chose the project and set its scope, and I ran and tested it in MATLAB. Claude wrote most of the code and the documentation. The code is not published here.
-
-<!--
-Before you change "published:" to true:
-  1. Check your course rules on AI help and on posting your own project, in the syllabus or with your instructor.
-  2. Edit "How I built it" so it says exactly what you did. Be ready to explain every function in an interview.
-
-To strengthen this page, add:
-  1. The five-panel figure as an image (assets/img/prosthetic-hand-noise-control/), and set "image:" above. Crop out any header that shows your name, email, or team ID.
-  2. The accuracy at one noise level you ran, with that noise level. Leave out any number you did not measure.
-Do not upload the .m files. Their headers contain your Purdue email and team ID.
--->

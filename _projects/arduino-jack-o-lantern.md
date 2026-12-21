@@ -3,19 +3,27 @@ title: "Arduino Jack-o'-Lantern"
 summary: "A bucket jack-o'-lantern whose lights and buzzer turn on when someone comes within 90 cm."
 date: 2022-11-01
 status: "Complete"
-outcome: "Lights and buzzer trigger when someone is within 90 cm."
+group: "early"
+role: "Designed the circuit and built my own, in a class makerspace project"
 tools:
   - "Arduino"
   - "Ultrasonic distance sensor"
   - "LEDs"
-  - "Piezo buzzer"
+  - "Buzzer"
+  - "Metal bucket"
 links:
   - label: "Original write-up"
     url: "https://dylanracke.wordpress.com/maker-projects/arduino-jack-o-lantern/"
 ---
 
-A metal bucket made into a jack-o'-lantern. An Arduino reads an ultrasonic distance sensor, and the red and yellow LEDs and a buzzer trigger when something is within 90 cm.
+A metal bucket made into a jack-o'-lantern in my class's makerspace project. An Arduino reads a distance sensor, and red and yellow lights and a buzzer turn on when someone is within 90 cm.
 
-**Parts:** metal bucket, Arduino, ultrasonic sensor, red and yellow LEDs, buzzer.
+## Tools
+
+- **Arduino:** reads the sensor and controls the lights and buzzer. I put it inside the bucket.
+- **Ultrasonic distance sensor:** sits on top of the bucket and measures how far away a person is. The code turns the sensor's echo time into a distance.
+- **LEDs:** the red and yellow lights that turn on when someone is within 90 cm.
+- **Buzzer:** sounds at the same time as the lights.
+- **Metal bucket:** a bucket with a face on it, used as the pumpkin.
 
 More photos and notes are on the [original write-up](https://dylanracke.wordpress.com/maker-projects/arduino-jack-o-lantern/).

@@ -1,20 +1,28 @@
 ---
 title: "RC Car"
-summary: "A car built from Arduino kit parts for Maker Faire 2023, with a measured speed of about 3.18 m/s."
+summary: "A remote-controlled toy car for Maker Faire 2023, built from Arduino kit parts. Its speed was measured at about 3.18 m/s."
 date: 2023-04-15
 status: "Complete"
-outcome: "Measured speed of about 3.18 m/s."
+group: "early"
 tools:
-  - "Arduino"
+  - "Arduino kit"
   - "Distance sensor"
+  - "Custom wheels"
   - "Vernier Graphical Analysis"
 links:
   - label: "Original write-up"
     url: "https://dylanracke.wordpress.com/maker-projects/maker-faire-project/"
 ---
 
-A car for Maker Faire 2023, built from Arduino kit parts with a distance sensor and custom wheels.
+A remote-controlled toy car that my group and I built for Maker Faire 2023. It uses parts from an Arduino kit, including a distance sensor, and custom wheels.
 
-**Result:** the car's speed was measured at about 3.18 m/s using Vernier Graphical Analysis.
+**Result:** after testing with Vernier Graphical Analysis, we found the car's speed to be roughly 3.18 m/s.
+
+## Tools
+
+- **Arduino kit:** the source of the car's electronic parts.
+- **Distance sensor:** part of the kit, and used in the car.
+- **Custom wheels:** the car has customized wheels.
+- **Vernier Graphical Analysis:** used to test the car and find its speed.
 
 More is on the [original write-up](https://dylanracke.wordpress.com/maker-projects/maker-faire-project/).
