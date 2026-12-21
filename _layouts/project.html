@@ -21,7 +21,7 @@ layout: default
     {%- if status != "" %}
     <div><dt>Status</dt><dd>{% include status.html status=status %}</dd></div>
     {%- endif %}
-    <div><dt>Year</dt><dd>{{ page.date | date: "%Y" }}</dd></div>
+    <div><dt>Dates</dt><dd>{% include dates.html project=page %}</dd></div>
     {%- if grp == "other" %}
     <div><dt>Category</dt><dd><span class="badge">Other project</span></dd></div>
     {%- endif %}
