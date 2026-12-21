@@ -152,6 +152,66 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .projects.is-other .status-prototype .dot { background: linear-gradient(90deg, var(--graphite) 50%, transparent 50%); }
 .badge { display: inline-block; padding: 1px 10px; border: 1px solid var(--hair); border-radius: 999px; background: var(--tint); color: var(--graphite); font-size: 14px; font-weight: 600; }
 
+/* ---------- home: timeline ---------- */
+/* Every project by its date, oldest first. assets/js/timeline.js adds the time axis and the highlight. */
+.tl-section { padding-bottom: 72px; }
+.tl { --axis-h: 60px; position: relative; }
+.tl-years, .tl-items { margin: 0; padding: 0; list-style: none; }
+.tl-years { position: relative; }
+.tl-years::before { content: ""; position: absolute; top: 0; bottom: 0; left: 7px; width: 2px; background: var(--hair); }
+
+/* the time axis: a ruler that sticks to the top of the screen while the timeline is in view */
+.tl-axis { position: sticky; top: 0; z-index: 5; height: var(--axis-h); margin-bottom: 12px; background: var(--bar); border-radius: 6px; color: var(--on-bar); }
+.tl-axis[hidden] { display: none; }
+.tl-track { position: absolute; inset: 0 20px; }
+.tl-base { position: absolute; left: 0; right: 0; top: 41px; height: 1px; background: rgba(230, 240, 250, .35); }
+.tl-tick { position: absolute; top: 31px; width: 1px; height: 21px; background: rgba(230, 240, 250, .55); }
+.tl-tick.is-minor { top: 37px; height: 9px; background: rgba(230, 240, 250, .3); }
+.tl-yr { position: absolute; top: 10px; margin-left: 7px; color: var(--on-bar-dim); font: 600 12px/1 var(--mono); cursor: pointer; }
+.tl-yr.is-current { color: #fff; font-weight: 800; }
+.tl-mark { position: absolute; z-index: 1; top: 41px; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--on-bar); border: 2px solid var(--on-bar); cursor: pointer; transition: transform .15s, background-color .15s, border-color .15s; }
+.tl-mark.is-other { background: var(--bar); border-color: var(--on-bar-dim); }
+.tl-mark.is-active { background: var(--accent); border-color: var(--accent); transform: scale(1.5); }
+.tl-cursor { position: absolute; z-index: 2; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.tl-cursor::before { content: ""; position: absolute; top: 0; left: -4px; border: 5px solid transparent; border-top: 6px solid var(--accent); border-bottom: 0; }
+
+/* the list: a rail down the left with a square for each project and a tick for each year */
+.tl-year { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-left: 40px; color: var(--bar-deep); font: 700 15px/1 var(--mono); letter-spacing: .04em; }
+.tl-group:first-child .tl-year { margin-top: 4px; }
+.tl-year::before { content: ""; position: absolute; left: 0; top: 50%; width: 16px; height: 2px; margin-top: -1px; background: var(--bar); }
+.tl-year::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+.tl-item { position: relative; padding: 6px 0 6px 40px; }
+.tl-node { position: absolute; left: 1px; top: 28px; width: 14px; height: 14px; background: var(--bar); border: 2px solid var(--bar); transition: transform .15s, background-color .15s, border-color .15s; }
+.tl-item.is-other .tl-node { background: var(--paper); border-color: var(--graphite); }
+.tl-card { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 4px 32px; padding: 14px 18px 16px; background: transparent; border: 1px solid transparent; border-left: 4px solid transparent; border-radius: 6px; transition: background-color .15s, border-color .15s; }
+.tl-item.is-active .tl-card, .tl-item:focus-within .tl-card { background: #fff; border-color: var(--hair); border-left-color: var(--bar); }
+.tl-item.is-active .tl-node, .tl-item:focus-within .tl-node { background: var(--accent); border-color: var(--bar-deep); transform: scale(1.35); }
+.tl-title { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.25; }
+.tl-title a { color: var(--bar-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.tl-title a:hover { color: var(--accent-ink); text-decoration-thickness: 2px; }
+.tl-title a { scroll-margin-top: calc(var(--axis-h) + 56px); scroll-margin-bottom: 56px; }
+.tl-status { margin-top: 6px; font-size: 15px; }
+.tl-summary { max-width: 62ch; text-wrap: pretty; }
+.tl-tools { margin-top: 8px; color: var(--graphite); font: 500 13px/1.5 var(--mono); }
+/* other projects: the same, quieter, like the second table */
+.tl-item.is-other .tl-title a, .tl-item.is-other .tl-summary { color: var(--graphite); }
+.tl-item.is-other .tl-title a:hover { color: var(--bar-deep); }
+.tl-item.is-other .dot { border-color: var(--graphite); }
+.tl-item.is-other .status-complete .dot { background: var(--graphite); }
+.tl-item.is-other .status-prototype .dot { background: linear-gradient(90deg, var(--graphite) 50%, transparent 50%); }
+@media (max-width: 47.5rem) {
+  .tl-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .tl-track { inset: 0 14px; }
+  /* on a phone the marks are too small and too close together to tap, so they are only a picture */
+  .tl-mark { width: 8px; height: 8px; margin: -4px 0 0 -4px; pointer-events: none; }
+  .tl-yr { pointer-events: none; }
+  .tl-year, .tl-item { padding-left: 32px; }
+  .tl-card { padding: 12px 14px 14px; }
+  .tl-title { font-size: 19px; }
+}
+
 /* ---------- footer ---------- */
 .contact { background: var(--bar); color: var(--on-bar); }
 .contact-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-block: 48px; }
