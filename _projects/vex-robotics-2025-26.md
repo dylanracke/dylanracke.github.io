@@ -1,6 +1,6 @@
 ---
-title: "VEX robotics notebook"
-summary: "The digital engineering notebook for my high school's VEX V5 B-team in 2025-26: meeting notes, brainstorming, and tournament results."
+title: "VEX Robotics Notebook"
+summary: "The digital engineering notebook for my high school's VEX V5 B-team (38535B) in 2025-26: meeting notes, brainstorming, and tournament results."
 date: 2025-10-01
 status: "Complete"
 role: "Notebook design and documentation"
