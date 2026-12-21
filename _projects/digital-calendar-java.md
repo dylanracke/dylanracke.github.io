@@ -1,5 +1,5 @@
 ---
-title: "Digital calendar in Java"
+title: "Digital Calendar in Java"
 summary: "A Java program that checks whether a date is valid and works out its day of the week."
 date: 2025-09-01
 status: "Complete"
