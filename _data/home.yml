@@ -5,7 +5,7 @@
 description:
   - "I'm a first-year electrical engineering student at Purdue University. I'm interested in embedded systems, digital design, and control systems."
   - "At Purdue I am the Mechanical Systems Lead on a student team in the EPICS program, working on a muscle-controlled prosthetic hand for display."
-  - "In high school I built a project for my school's Maker Faire every year from 2023 to 2026 and was part of its VEX robotics program. The tables below list each project with its tools and a short summary. Earlier, smaller projects are in their own section at the end."
+  - "In high school I built a project for my school's Maker Faire every year from 2023 to 2026 and was part of its VEX robotics program. The tables below list each project with its tools and a short summary. Small projects are in their own section at the end."
 
 # The Features section. One short line per feature.
 # Only list something if one of your project pages shows it.
@@ -17,10 +17,12 @@ features:
   - "Embedded C++ and camera vision for the prototype of a team-designed smart hard hat"
   - "Mechanical design contributions to a student team's muscle-controlled prosthetic hand (in progress)"
 
-# The section for earlier, smaller projects, below the main table.
-# To move a project into it, add the line  group: "early"  to that project's file.
-early_title: "Early projects"
-early_note: "Earlier and smaller projects, newest first."
+# The two project sections on the home page.
+# A project is large unless its file has the line  group: "small"
+large_title: "Large projects"
+large_note: "Newest first. Select a project name to open its write-up."
+small_title: "Small projects"
+small_note: "Smaller programs, builds and designs, newest first."
 
 # The text printed on the chip in Figure 1. Keep each line short.
 chip:

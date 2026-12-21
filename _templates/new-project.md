@@ -28,7 +28,7 @@ Notes
 - tools: this is the Tools column of the table. List every tool, part, and program you used, then explain each one under the Tools heading below.
 - Delete "image" and "image_alt" if you have no photo yet.
 - To hide a project without deleting it, add a line: published: false
-- To list a project under "Early projects" instead of "Projects", add a line: group: "early"
+- To list a project under "Small projects" instead of "Large projects", add a line: group: "small"
 - Photos go in assets/img/ (for example assets/img/my-project/cover.jpg).
 - Phone photos contain your location. Run them through clean_images.py from the kit first.
 - Pasting code that has two curly braces in a row can break the whole site.

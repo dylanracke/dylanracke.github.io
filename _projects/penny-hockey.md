@@ -3,7 +3,7 @@ title: "Penny Hockey Game"
 summary: "A tabletop penny hockey game designed in Fusion 360: design brief, concept sketch, research, 3D model, and parts list."
 date: 2023-01-15
 status: "Design"
-group: "early"
+group: "small"
 role: "Individual design project"
 tools:
   - "Fusion 360"

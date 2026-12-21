@@ -142,14 +142,14 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .status-in-progress .dot { border-style: dotted; }
 .status-planned .dot { border-style: dashed; }
 
-/* early projects: the same table, quieter. A project joins it with  group: "early"  in its file. */
-.early-section h2 { border-bottom-color: var(--hair); color: var(--graphite); }
-.projects.early thead th { background: var(--tint); color: var(--graphite); }
-.projects.early tbody td, .projects.early tbody th a { color: var(--graphite); }
-.projects.early tbody th a:hover { color: var(--bar-deep); }
-.projects.early .dot { border-color: var(--graphite); }
-.projects.early .status-complete .dot { background: var(--graphite); }
-.projects.early .status-prototype .dot { background: linear-gradient(90deg, var(--graphite) 50%, transparent 50%); }
+/* small projects: the same table, quieter. A project joins it with  group: "small"  in its file. */
+.small-section h2 { border-bottom-color: var(--hair); color: var(--graphite); }
+.projects.is-small thead th { background: var(--tint); color: var(--graphite); }
+.projects.is-small tbody td, .projects.is-small tbody th a { color: var(--graphite); }
+.projects.is-small tbody th a:hover { color: var(--bar-deep); }
+.projects.is-small .dot { border-color: var(--graphite); }
+.projects.is-small .status-complete .dot { background: var(--graphite); }
+.projects.is-small .status-prototype .dot { background: linear-gradient(90deg, var(--graphite) 50%, transparent 50%); }
 .badge { display: inline-block; padding: 1px 10px; border: 1px solid var(--hair); border-radius: 999px; background: var(--tint); color: var(--graphite); font-size: 14px; font-weight: 600; }
 
 /* ---------- footer ---------- */
@@ -194,6 +194,9 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .prose li::marker { color: var(--bar); }
 .prose img { width: auto; max-width: 100%; height: auto; max-height: 36rem; border: 1px solid var(--hair); border-radius: 6px; }
 .prose figcaption { margin-top: .5em; color: var(--graphite); font-size: 14px; }
+.prose .fig-pair { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: flex-start; }
+.prose .fig-pair img { width: auto; height: 26rem; }
+.prose .fig-pair figcaption { width: 0; min-width: 100%; }
 .prose blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--graphite); }
 .prose hr { margin-block: 2em; border: 0; border-top: 1px solid var(--hair); }
 .prose code { padding: .08em .3em; background: var(--tint); font: .88em var(--mono); }
@@ -238,6 +241,9 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
   .contact-inner { padding-block: 36px; }
   .project-head { padding-top: 32px; }
   .page { padding-top: 32px; }
+  /* tables inside a project write-up: tighter, so four columns fit a phone */
+  .prose th, .prose td { padding: 6px 8px; font-size: 14px; }
+  .prose .fig-pair img { height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
