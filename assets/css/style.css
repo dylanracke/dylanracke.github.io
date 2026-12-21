@@ -123,16 +123,16 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .projects thead th { padding: 12px 16px; background: var(--bar); color: var(--on-bar); font-size: 14px; font-weight: 600; text-align: left; }
 .projects thead th:first-child { border-top-left-radius: 5px; }
 .projects thead th:last-child { border-top-right-radius: 5px; }
-.projects thead th:nth-child(1) { width: 21%; }
-.projects thead th:nth-child(2) { width: 7%; }
-.projects thead th:nth-child(3) { width: 13%; }
-.projects thead th:nth-child(4) { width: 25%; }
-.projects thead th:nth-child(5) { width: 34%; }
+.projects thead th:nth-child(1) { width: 19%; }
+.projects thead th:nth-child(2) { width: 14%; }
+.projects thead th:nth-child(3) { width: 12%; }
+.projects thead th:nth-child(4) { width: 23%; }
+.projects thead th:nth-child(5) { width: 32%; }
 .projects tbody th, .projects tbody td { padding: 14px 16px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--hair); }
 .projects tbody tr:last-child th, .projects tbody tr:last-child td { border-bottom: 0; }
 .projects tbody th { font-weight: 700; }
 .projects tbody tr:hover { background: var(--tint); }
-.c-year { font-variant-numeric: tabular-nums; }
+.c-dates { font-variant-numeric: tabular-nums; }
 
 /* status dot: filled = complete, half = prototype, ring = design, dotted ring = in progress, dashed ring = planned */
 .status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -153,27 +153,40 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .badge { display: inline-block; padding: 1px 10px; border: 1px solid var(--hair); border-radius: 999px; background: var(--tint); color: var(--graphite); font-size: 14px; font-weight: 600; }
 
 /* ---------- home: timeline ---------- */
-/* Every project by its date, oldest first. assets/js/timeline.js adds the time axis and the highlight. */
+/* Every project by its first month, oldest first. assets/js/timeline.js adds the time axis, a bar for each project, and the highlight. */
 .tl-section { padding-bottom: 72px; }
-.tl { --axis-h: 60px; position: relative; }
+.tl { --axis-h: clamp(156px, 24vh, 232px); position: relative; }
 .tl-years, .tl-items { margin: 0; padding: 0; list-style: none; }
 .tl-years { position: relative; }
 .tl-years::before { content: ""; position: absolute; top: 0; bottom: 0; left: 7px; width: 2px; background: var(--hair); }
 
-/* the time axis: a ruler that sticks to the top of the screen while the timeline is in view */
-.tl-axis { position: sticky; top: 0; z-index: 5; height: var(--axis-h); margin-bottom: 12px; background: var(--bar); border-radius: 6px; color: var(--on-bar); }
+/* the panel: about a quarter of the screen tall, and it sticks to the top while the timeline is in view.
+   Above: the project in focus. Below: a ruler with a bar for every project and a cursor that slides along it. */
+.tl-axis { position: sticky; top: 0; z-index: 5; display: flex; flex-direction: column; height: var(--axis-h); margin-bottom: 16px; padding: 16px 28px 14px; border-radius: 6px; color: var(--on-bar);
+  background: linear-gradient(rgba(230, 240, 250, .05) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(230, 240, 250, .05) 1px, transparent 1px) 0 0 / 28px 28px, var(--bar); }
 .tl-axis[hidden] { display: none; }
-.tl-track { position: absolute; inset: 0 20px; }
-.tl-base { position: absolute; left: 0; right: 0; top: 41px; height: 1px; background: rgba(230, 240, 250, .35); }
-.tl-tick { position: absolute; top: 31px; width: 1px; height: 21px; background: rgba(230, 240, 250, .55); }
-.tl-tick.is-minor { top: 37px; height: 9px; background: rgba(230, 240, 250, .3); }
-.tl-yr { position: absolute; top: 10px; margin-left: 7px; color: var(--on-bar-dim); font: 600 12px/1 var(--mono); cursor: pointer; }
+.tl-readout { flex: none; min-height: 58px; }
+.tl-now { overflow: hidden; color: #fff; font: 700 28px/1.15 var(--font); text-overflow: ellipsis; white-space: nowrap; }
+.tl-meta { display: flex; align-items: center; margin-top: 7px; color: var(--on-bar-dim); font: 500 14px/1.3 var(--mono); }
+.tl-meta span + span { margin-left: 12px; padding-left: 12px; border-left: 1px solid rgba(230, 240, 250, .35); }
+.tl-track { --base: 42%; --step: 30%; --mark: 16px; position: relative; flex: 1 1 auto; min-height: 0; margin-top: 12px; }
+.tl-base { position: absolute; left: 0; right: 0; top: var(--base); height: 1px; background: rgba(230, 240, 250, .4); }
+.tl-tick { position: absolute; top: 0; width: 1px; height: calc(var(--base) + var(--mark) / 2); background: rgba(230, 240, 250, .55); }
+.tl-tick.is-minor { top: calc(var(--base) - 5px); height: 10px; background: rgba(230, 240, 250, .3); }
+.tl-yr { position: absolute; top: 0; margin-left: 9px; color: var(--on-bar-dim); font: 600 15px/1 var(--mono); cursor: pointer; }
+.tl-yr:hover { color: #fff; }
 .tl-yr.is-current { color: #fff; font-weight: 800; }
-.tl-mark { position: absolute; z-index: 1; top: 41px; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--on-bar); border: 2px solid var(--on-bar); cursor: pointer; transition: transform .15s, background-color .15s, border-color .15s; }
-.tl-mark.is-other { background: var(--bar); border-color: var(--on-bar-dim); }
-.tl-mark.is-active { background: var(--accent); border-color: var(--accent); transform: scale(1.5); }
-.tl-cursor { position: absolute; z-index: 2; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
-.tl-cursor::before { content: ""; position: absolute; top: 0; left: -4px; border: 5px solid transparent; border-top: 6px solid var(--accent); border-bottom: 0; }
+.tl-stem { position: absolute; top: var(--base); width: 2px; height: calc(var(--lane, 0) * var(--step)); background: rgba(230, 240, 250, .45); }
+/* a bar: its left edge is the first month and its length is how long the project ran (timeline.js sets the width) */
+.tl-mark { --c: var(--on-bar); position: absolute; z-index: 1; top: calc(var(--base) + var(--lane, 0) * var(--step)); height: var(--mark); min-width: var(--mark); margin-top: calc(var(--mark) / -2); background: var(--c); border: 2px solid var(--c); cursor: pointer; transition: background-color .15s, border-color .15s, filter .15s; }
+.tl-mark:hover { filter: drop-shadow(0 0 3px rgba(230, 240, 250, .8)); }
+.tl-mark.is-other { --c: var(--on-bar-dim); background: var(--bar); }
+.tl-mark.is-active { --c: var(--accent); background: var(--accent); filter: drop-shadow(0 0 5px rgba(240, 138, 36, .85)); }
+/* a project that is still going ends in an arrow */
+.tl-mark.is-ongoing { border-right-width: 0; }
+.tl-mark.is-ongoing::after { content: ""; position: absolute; top: -2px; left: 100%; border-style: solid; border-width: calc(var(--mark) / 2) 0 calc(var(--mark) / 2) calc(var(--mark) / 2); border-color: transparent transparent transparent var(--c); }
+.tl-cursor { position: absolute; z-index: 2; top: 22px; bottom: calc(100% - var(--base) - var(--step) - var(--mark) / 2); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.tl-cursor::before { content: ""; position: absolute; top: -1px; left: -5px; border: 6px solid transparent; border-top: 7px solid var(--accent); border-bottom: 0; }
 
 /* the list: a rail down the left with a square for each project and a tick for each year */
 .tl-year { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-left: 40px; color: var(--bar-deep); font: 700 15px/1 var(--mono); letter-spacing: .04em; }
@@ -190,6 +203,7 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .tl-title a { color: var(--bar-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .tl-title a:hover { color: var(--accent-ink); text-decoration-thickness: 2px; }
 .tl-title a { scroll-margin-top: calc(var(--axis-h) + 56px); scroll-margin-bottom: 56px; }
+.tl-dates { margin-top: 4px; color: var(--graphite); font: 600 14px/1.4 var(--mono); }
 .tl-status { margin-top: 6px; font-size: 15px; }
 .tl-summary { max-width: 62ch; text-wrap: pretty; }
 .tl-tools { margin-top: 8px; color: var(--graphite); font: 500 13px/1.5 var(--mono); }
@@ -203,13 +217,25 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
   .tl-card { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
-  .tl-track { inset: 0 14px; }
-  /* on a phone the marks are too small and too close together to tap, so they are only a picture */
-  .tl-mark { width: 8px; height: 8px; margin: -4px 0 0 -4px; pointer-events: none; }
-  .tl-yr { pointer-events: none; }
+  .tl-axis { padding: 12px 14px 10px; }
+  /* room for a two-line name, so the panel does not jump when the name changes */
+  .tl-readout { min-height: 70px; }
+  .tl-now { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 20px; line-height: 1.2; white-space: normal; }
+  .tl-meta { margin-top: 4px; font-size: 13px; }
+  .tl-track { --mark: 12px; margin-top: 8px; }
+  .tl-yr { margin-left: 6px; font-size: 13px; pointer-events: none; }
+  /* on a phone the bars are too close together to tap, so they are only a picture */
+  .tl-mark { pointer-events: none; }
   .tl-year, .tl-item { padding-left: 32px; }
   .tl-card { padding: 12px 14px 14px; }
   .tl-title { font-size: 19px; }
+}
+@media (max-height: 32.5rem) {
+  /* a phone turned sideways: there is no room for the name, so the panel is just the ruler */
+  .tl { --axis-h: 100px; }
+  .tl-readout { display: none; }
+  .tl-axis { padding-block: 12px 10px; }
+  .tl-track { margin-top: 0; }
 }
 
 /* ---------- footer ---------- */
