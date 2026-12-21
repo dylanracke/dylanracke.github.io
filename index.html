@@ -14,6 +14,7 @@ title: Electrical engineering portfolio
 {%- assign featured_note = site.data.home.featured_note | default: "Newest first. Select a project name to open its write-up." -%}
 {%- assign other_title = site.data.home.other_title | default: "Other projects" -%}
 {%- assign other_note = site.data.home.other_note | default: "Other programs, builds and designs, newest first." -%}
+{%- assign dates_note = site.data.home.dates_note | default: "Dates are the months I worked on each project." -%}
 {%- assign chip = site.data.home.chip -%}
 {%- assign gh = site.github_username | default: site.github.repository_nwo | split: "/" | first | strip -%}
 {%- assign li = site.linkedin_url | strip -%}
@@ -138,13 +139,13 @@ title: Electrical engineering portfolio
 {%- if main_projects.size > 0 %}
 <section class="wrap section" id="featured">
   <h2>{{ featured_title }}</h2>
-  <p class="hint">{{ featured_note }}</p>
+  <p class="hint">{{ featured_note }} {{ dates_note }}</p>
   <div class="table-wrap">
     <table class="projects" role="table" aria-label="{{ featured_title | escape }}, newest first">
       <thead role="rowgroup">
         <tr role="row">
           <th scope="col" role="columnheader">Project</th>
-          <th scope="col" role="columnheader">Year</th>
+          <th scope="col" role="columnheader">Dates</th>
           <th scope="col" role="columnheader">Status</th>
           <th scope="col" role="columnheader">Tools</th>
           <th scope="col" role="columnheader">Summary</th>
@@ -163,13 +164,13 @@ title: Electrical engineering portfolio
 {%- if other_projects.size > 0 %}
 <section class="wrap section other-section" id="other">
   <h2>{{ other_title }}</h2>
-  <p class="hint">{{ other_note }}</p>
+  <p class="hint">{{ other_note }} {{ dates_note }}</p>
   <div class="table-wrap">
     <table class="projects is-other" role="table" aria-label="{{ other_title | escape }}, newest first">
       <thead role="rowgroup">
         <tr role="row">
           <th scope="col" role="columnheader">Project</th>
-          <th scope="col" role="columnheader">Year</th>
+          <th scope="col" role="columnheader">Dates</th>
           <th scope="col" role="columnheader">Status</th>
           <th scope="col" role="columnheader">Tools</th>
           <th scope="col" role="columnheader">Summary</th>
