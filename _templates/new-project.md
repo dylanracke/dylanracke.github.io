@@ -1,10 +1,10 @@
 ---
 title: "Project name"
 summary: "One sentence that says what it is and what it does."
-date: 2026-12-20
+date: 2026-12-21
 status: "In progress"
 role: "What you did, in a few words"
-featured: false
+outcome: "One short line with the result. Use a number only if you measured it."
 tools:
   - "Tool or part"
   - "Another tool or part"
@@ -25,7 +25,8 @@ HOW TO USE THIS FILE (delete this grey note after you read it)
 Notes
 - date: only the year is shown, but it also sets the order (newest first).
 - status: use Complete, Prototype, Design, In progress, or Planned.
-- featured: true puts the project in a large box at the top of the home page.
+- outcome: this is the last column of the table on the home page. Keep it to one line.
+- tools: this is the Tools column of the table. Leave it as [] if you have none to list.
 - Delete "image" and "image_alt" if you have no photo yet.
 - To hide a project without deleting it, add a line: published: false
 - Photos go in assets/img/ (for example assets/img/my-project/cover.jpg).

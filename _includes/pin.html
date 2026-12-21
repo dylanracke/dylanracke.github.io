@@ -1,0 +1,11 @@
+{%- comment -%}
+  One pin of the chip drawing on the home page.
+  side: "l" or "r".  num: the pin number.  label: the pin name.
+  url: where the pin links. Leave it empty and the pin is plain text.
+{%- endcomment -%}
+{%- assign url = include.url | strip -%}
+{%- if url != "" -%}
+<a class="pin pin-{{ include.side }}" href="{{ url }}"><span class="pin-name">{{ include.label }}</span><span class="pin-lead" aria-hidden="true"></span><span class="pin-num" aria-hidden="true">{{ include.num }}</span></a>
+{%- else -%}
+<div class="pin pin-{{ include.side }} pin-off"><span class="pin-name">{{ include.label }}</span><span class="pin-lead" aria-hidden="true"></span><span class="pin-num" aria-hidden="true">{{ include.num }}</span></div>
+{%- endif -%}

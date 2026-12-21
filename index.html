@@ -8,81 +8,142 @@ title: Electrical engineering portfolio
 {%- assign interests = site.interests | strip -%}
 {%- assign seeking = site.seeking | strip -%}
 {%- assign everything = site.projects | sort: "date" | reverse -%}
-{%- assign featured = everything | where: "featured", true -%}
-{%- assign others = everything | where_exp: "p", "p.featured != true" -%}
+{%- assign chip = site.data.home.chip -%}
+{%- assign gh = site.github_username | default: site.github.repository_nwo | split: "/" | first | strip -%}
+{%- assign li = site.linkedin_url | strip -%}
+{%- assign resume = site.static_files | where_exp: "f", "f.path contains 'Dylan_Racke_Resume.pdf'" | first -%}
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <h1>{{ site.title }}</h1>
-      {%- if lead != "" %}
-      <p class="lead">{{ lead }}</p>
-      {%- endif %}
-      <dl class="facts">
+{%- comment -%} Where each pin of the chip drawing goes. A pin with no address shows as NC. {%- endcomment -%}
+{%- assign projects_url = '/#projects' | relative_url -%}
+{%- assign about_url = '/about/' | relative_url -%}
+{%- assign resume_url = "" -%}
+{%- assign pin3 = "NC" -%}
+{%- if resume -%}
+  {%- assign resume_url = resume.path | relative_url -%}
+  {%- assign pin3 = "RESUME" -%}
+{%- endif -%}
+{%- assign linkedin_url = "" -%}
+{%- assign pin7 = "NC" -%}
+{%- if li != "" -%}
+  {%- assign linkedin_url = li -%}
+  {%- assign pin7 = "LINKEDIN" -%}
+{%- endif -%}
+{%- assign github_url = "" -%}
+{%- assign pin6 = "NC" -%}
+{%- if gh != "" -%}
+  {%- assign github_url = "https://github.com/" | append: gh -%}
+  {%- assign pin6 = "GITHUB" -%}
+{%- endif -%}
+
+{%- assign fig_image = site.data.hero.image | strip -%}
+{%- assign fig_alt = site.data.hero.alt | strip -%}
+{%- assign fig_link = site.data.hero.link_url | strip -%}
+{%- assign fig_label = site.data.hero.link_label | strip -%}
+
+<section class="wrap title-block">
+  <div class="tb-text">
+    <h1>{{ site.title }}</h1>
+    {%- if lead != "" %}
+    <p class="lead">{{ lead }}</p>
+    {%- endif %}
+    <table class="params">
+      <tbody>
         {%- if school != "" %}
-        <div><dt>School</dt><dd>{{ school }}</dd></div>
+        <tr><th scope="row">School</th><td>{{ school }}</td></tr>
         {%- endif %}
         {%- if degree != "" %}
-        <div><dt>Degree</dt><dd>{{ degree }}</dd></div>
+        <tr><th scope="row">Degree</th><td>{{ degree }}</td></tr>
         {%- endif %}
         {%- if interests != "" %}
-        <div><dt>Interests</dt><dd>{{ interests }}</dd></div>
+        <tr><th scope="row">Interests</th><td>{{ interests }}</td></tr>
         {%- endif %}
         {%- if seeking != "" %}
-        <div><dt>Looking for</dt><dd>{{ seeking }}</dd></div>
+        <tr><th scope="row">Looking for</th><td>{{ seeking }}</td></tr>
         {%- endif %}
-      </dl>
-      <div class="actions">{% include links.html %}</div>
-    </div>
+      </tbody>
+    </table>
+    <div class="actions">{% include links.html kind="hero" %}</div>
+  </div>
 
-    <figure class="scope">
-      <svg viewBox="0 0 600 232" role="img" aria-label="Timing diagram of one UART byte, 0x44, sent at 115200 baud with 8 data bits, no parity, and 1 stop bit.">
-        <g class="wf-grid">
-          <path d="M60 28V168M108 28V168M156 28V168M204 28V168M252 28V168M300 28V168M348 28V168M396 28V168M444 28V168M492 28V168M540 28V168"/>
-          <path class="wf-level" d="M0 56H600M0 136H600"/>
-        </g>
-        <path class="wf-trace" d="M0 56H60V136H204V56H252V136H396V56H444V136H492V56H600"/>
-        <g class="wf-labels">
-          <text x="12" y="44">TX</text>
-          <text x="84" y="190" text-anchor="middle">start</text>
-          <text x="132" y="190" text-anchor="middle">D0</text>
-          <text x="180" y="190" text-anchor="middle">D1</text>
-          <text x="228" y="190" text-anchor="middle">D2</text>
-          <text x="276" y="190" text-anchor="middle">D3</text>
-          <text x="324" y="190" text-anchor="middle">D4</text>
-          <text x="372" y="190" text-anchor="middle">D5</text>
-          <text x="420" y="190" text-anchor="middle">D6</text>
-          <text x="468" y="190" text-anchor="middle">D7</text>
-          <text x="516" y="190" text-anchor="middle">stop</text>
-          <path class="wf-dim" d="M60 208H108M60 202V214M108 202V214"/>
-          <text x="84" y="228" text-anchor="middle">8.68 &micro;s</text>
-        </g>
-      </svg>
-      <figcaption>One byte (0x44) at 115200 baud, 8N1.</figcaption>
-    </figure>
+  <figure class="fig1">
+    <div class="pinout">
+      <div class="pins">
+        {% include pin.html side="l" num="1" label="PROJECTS" url=projects_url %}
+        {% include pin.html side="l" num="2" label="ABOUT" url=about_url %}
+        {% include pin.html side="l" num="3" label=pin3 url=resume_url %}
+        {% include pin.html side="l" num="4" label="GND" %}
+      </div>
+      <div class="chip" aria-hidden="true">
+        {%- if chip.size > 0 %}
+        <div class="chip-name">{{ chip[0] }}</div>
+        {%- endif %}
+        {%- if chip.size > 1 %}
+        <div class="chip-line">{{ chip[1] }}</div>
+        {%- endif %}
+        <div class="chip-line">{{ site.time | date: "%y%V" }}</div>
+      </div>
+      <div class="pins">
+        {% include pin.html side="r" num="8" label="VCC" %}
+        {% include pin.html side="r" num="7" label=pin7 url=linkedin_url %}
+        {% include pin.html side="r" num="6" label=pin6 url=github_url %}
+        {% include pin.html side="r" num="5" label="NC" %}
+      </div>
+    </div>
+    <figcaption class="fig-cap">Figure 1. Pin configuration, top view. Select a bold pin name to open that page.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap two-col">
+  <div>
+    <h2>Description</h2>
+    {%- for para in site.data.home.description %}
+    <p>{{ para }}</p>
+    {%- endfor %}
+  </div>
+  <div>
+    <h2>Features</h2>
+    <ul class="features">
+      {%- for f in site.data.home.features %}
+      <li>{{ f }}</li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
+
+{%- if fig_image != "" %}
+<section class="wrap fig2-wrap">
+  <figure class="fig2">
+    <img src="{{ fig_image | relative_url }}" alt="{% if fig_alt != "" %}{{ fig_alt | escape }}{% else %}Waveform from my project{% endif %}">
+    <figcaption class="fig-cap">Figure 2. This waveform was created in my project
+      {%- if fig_link != "" %}, <a href="{{ fig_link | escape }}">{% if fig_label != "" %}{{ fig_label | escape }}{% else %}see the project{% endif %}</a>
+      {%- elsif fig_label != "" %}, {{ fig_label | escape }}{% endif %}.</figcaption>
+  </figure>
+</section>
+{%- endif %}
 
 <section class="wrap section" id="projects">
   <h2>Projects</h2>
   {%- if everything.size == 0 %}
   <p class="empty">No projects are published yet. Add a file to the <code>_projects</code> folder to create the first one.</p>
-  {%- endif %}
-  {%- if featured.size > 0 %}
-  <ul class="plates">
-    {%- for p in featured %}
-    {% include project-plate.html project=p %}
-    {%- endfor %}
-  </ul>
-  {%- endif %}
-  {%- if others.size > 0 %}
-  {%- if featured.size > 0 %}
-  <h3 class="sub">More projects</h3>
-  {%- endif %}
-  <ul class="ledger">
-    {%- for p in others %}
-    {% include project-row.html project=p %}
-    {%- endfor %}
-  </ul>
+  {%- else %}
+  <p class="hint">Newest first. Select a project name to open its write-up.</p>
+  <div class="table-wrap">
+    <table class="projects" role="table" aria-label="Projects, newest first">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Project</th>
+          <th scope="col" role="columnheader">Year</th>
+          <th scope="col" role="columnheader">Status</th>
+          <th scope="col" role="columnheader">Tools</th>
+          <th scope="col" role="columnheader">Outcome</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {%- for p in everything %}
+        {% include project-row.html project=p %}
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
   {%- endif %}
 </section>

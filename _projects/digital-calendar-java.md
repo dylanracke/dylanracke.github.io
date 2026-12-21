@@ -1,10 +1,10 @@
 ---
-# DRAFT. This page is hidden until you delete the line "published: false".
-published: false
 title: "Digital calendar in Java"
-summary: "A Java program that checks Gregorian dates and works out the day of the week."
-date: 2025-01-15
+summary: "A Java program that checks whether a date is valid and works out its day of the week."
+date: 2025-09-01
 status: "Complete"
+role: "Wrote the program"
+outcome: "Gives the day, date, and leap-year status for a date. No calendar grid."
 tools:
   - "Java"
 links:
@@ -12,10 +12,12 @@ links:
     url: "https://dylanracke.wordpress.com/other-projects/engineering-performance-standard-projects/"
 ---
 
-<!--
-Before you publish this page:
-  1. Add your source code on GitHub and link it in "links:" above.
-  2. Check that the year in "date:" above is right. I could not confirm it.
--->
+A Java program from my high school engineering class. It uses formulas to check whether a date is valid in the Gregorian calendar, which years are leap years, how many days each month has, and which day of the week a date falls on.
 
-A Java program that validates Gregorian dates (leap years and days per month) and calculates the day of the week for a date. It does not draw a calendar grid.
+For a date, it shows the day of the week, the date, and whether the year is a leap year. It does not draw a calendar grid. A later version would show a seven-column calendar.
+
+I based the idea on a JavaScript digital calendar from Mobiscroll. The project taught me more about conditionals and objects in Java.
+
+<!--
+To strengthen this page, add your source code on GitHub and link it in "links:" above.
+-->

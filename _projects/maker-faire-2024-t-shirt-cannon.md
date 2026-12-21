@@ -3,6 +3,7 @@ title: "T-shirt cannon"
 summary: "A t-shirt cannon for Maker Faire 2024. A 2:3 barrel-to-tank ratio gave the best launch distance."
 date: 2024-04-15
 status: "Complete"
+outcome: "A 2:3 barrel-to-tank ratio gave the best launch distance."
 tools: []
 links:
   - label: "Original write-up"

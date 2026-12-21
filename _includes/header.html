@@ -1,6 +1,6 @@
 <header class="bar">
   <div class="wrap bar-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-dot" aria-hidden="true"></span>{{ site.title }}</a>
     <nav aria-label="Main">
       <a href="{{ '/#projects' | relative_url }}"{% if page.url == "/" or page.collection == "projects" %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>

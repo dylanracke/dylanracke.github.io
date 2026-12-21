@@ -3,6 +3,7 @@ title: "Arduino jack-o'-lantern"
 summary: "A bucket jack-o'-lantern whose lights and buzzer turn on when someone comes within 90 cm."
 date: 2022-11-01
 status: "Complete"
+outcome: "Lights and buzzer trigger when someone is within 90 cm."
 tools:
   - "Arduino"
   - "Ultrasonic distance sensor"

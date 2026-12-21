@@ -4,6 +4,7 @@ layout: default
 {%- assign summary = page.summary | strip -%}
 {%- assign status = page.status | strip -%}
 {%- assign role = page.role | strip -%}
+{%- assign outcome = page.outcome | strip -%}
 {%- assign cover = page.image | strip -%}
 <article class="wrap project">
   <header class="project-head">
@@ -20,7 +21,10 @@ layout: default
     {%- endif %}
     <div><dt>Year</dt><dd>{{ page.date | date: "%Y" }}</dd></div>
     {%- if role != "" %}
-    <div><dt>My role</dt><dd>{{ role }}</dd></div>
+    <div class="wide"><dt>My role</dt><dd>{{ role }}</dd></div>
+    {%- endif %}
+    {%- if outcome != "" %}
+    <div class="wide"><dt>Outcome</dt><dd>{{ outcome }}</dd></div>
     {%- endif %}
     {%- if page.tools.size > 0 %}
     <div class="wide"><dt>Tools</dt><dd>{{ page.tools | join: ", " }}</dd></div>

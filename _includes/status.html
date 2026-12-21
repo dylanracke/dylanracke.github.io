@@ -1,2 +1,2 @@
 {%- assign s = include.status | strip -%}
-{%- if s != "" -%}<span class="status status-{{ s | slugify }}">{{ s }}</span>{%- endif -%}
+{%- if s != "" -%}<span class="status status-{{ s | slugify }}"><span class="dot" aria-hidden="true"></span>{{ s }}</span>{%- endif -%}

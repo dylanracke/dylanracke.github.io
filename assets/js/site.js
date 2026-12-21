@@ -26,13 +26,13 @@
     window.mermaid.initialize({
       startOnLoad: false,
       theme: 'base',
-      fontFamily: 'B612, system-ui, sans-serif',
+      fontFamily: 'Archivo, Arial, sans-serif',
       themeVariables: {
-        primaryColor: '#ebf0e8',
-        primaryBorderColor: '#0f3d2e',
-        primaryTextColor: '#18231f',
-        lineColor: '#0f3d2e',
-        secondaryColor: '#f6f8f4',
+        primaryColor: '#e6edf5',
+        primaryBorderColor: '#14305c',
+        primaryTextColor: '#0f1b2d',
+        lineColor: '#14305c',
+        secondaryColor: '#f4f7fa',
         tertiaryColor: '#ffffff'
       }
     });

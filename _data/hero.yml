@@ -1,0 +1,13 @@
+# Figure 2 on the home page: a picture with a caption, shown under the Description.
+#
+# For now leave "image" empty. The figure then does not appear.
+#
+# When your FPGA UART project is done:
+#   1. Upload a screenshot of the waveform to assets/img/ (for example uart-waveform.png).
+#   2. Fill in the four lines below. Keep the quotation marks.
+#   3. Commit. The caption will read: "Figure 2. This waveform was created in my project, <link label>."
+
+image: ""
+alt: ""
+link_url: ""
+link_label: ""

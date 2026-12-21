@@ -1,13 +1,18 @@
 {%- assign gh = site.github_username | default: site.github.repository_nwo | split: "/" | first | strip -%}
+{%- assign li = site.linkedin_url | strip -%}
+{%- assign seeking = site.seeking | strip -%}
+{%- assign school = site.school | strip -%}
 <footer class="foot">
-  <div class="wrap">
-    <dl class="titleblock foot-block">
-      <div><dt>Name</dt><dd>{{ site.title }}</dd></div>
-      <div><dt>Updated</dt><dd>{{ site.time | date: "%B %Y" }}</dd></div>
-      <div class="grow"><dt>Find me</dt><dd class="links">{% include links.html %}</dd></div>
-      {%- if gh != "" %}
-      <div><dt>Site code</dt><dd class="links"><a href="https://github.com/{{ gh }}/{{ gh }}.github.io">View on GitHub</a></dd></div>
-      {%- endif %}
-    </dl>
+  <section class="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-inner">
+      <div class="contact-text">
+        <h2 id="contact-h">Contact</h2>
+        <p>{% if li != "" %}The best way to reach me is LinkedIn.{% else %}You can find me online.{% endif %}{% if seeking != "" %} Looking for: {{ seeking }}{% endif %}</p>
+      </div>
+      <div class="contact-links">{% include links.html kind="band" %}</div>
+    </div>
+  </section>
+  <div class="colophon">
+    <div class="wrap">{{ site.title }}{% if school != "" %}, {{ school }}{% endif %}. Revision {{ site.time | date: "%B %Y" }}.{% if gh != "" %} <a href="https://github.com/{{ gh }}/{{ gh }}.github.io">Site source</a>{% endif %}</div>
   </div>
 </footer>

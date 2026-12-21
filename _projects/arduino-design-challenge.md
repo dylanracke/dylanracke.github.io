@@ -3,6 +3,7 @@ title: "Arduino design challenge"
 summary: "A Tinkercad circuit that reads a photoresistor and an ultrasonic sensor and drives a buzzer and two LEDs."
 date: 2024-03-01
 status: "Design"
+outcome: "Circuit drives a buzzer and two LEDs from the two sensors."
 tools:
   - "Arduino"
   - "Tinkercad Circuits"
