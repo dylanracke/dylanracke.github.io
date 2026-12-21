@@ -1,0 +1,28 @@
+{%- comment -%}
+  Prints the months a project ran, for example "Aug 2025 - May 2026".
+  It reads two lines from the project's file: date (the first month) and end_date (the last month).
+  end_date is written as "YYYY-MM", or "present" for a project that is still going.
+  With no end_date it prints just the first month.
+{%- endcomment -%}
+{%- assign dt_p = include.project -%}
+{%- assign dt_months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+{%- assign dt_start = dt_p.date | date: "%Y-%m" -%}
+{%- assign dt_start_year = dt_p.date | date: "%Y" -%}
+{%- assign dt_start_idx = dt_p.date | date: "%m" | plus: 0 | minus: 1 -%}
+{%- assign dt_start_name = dt_months[dt_start_idx] -%}
+{%- assign dt_end = dt_p.end_date | append: "" | strip | downcase | slice: 0, 7 -%}
+{%- if dt_end == "" -%}
+  {%- assign dt_end = dt_start -%}
+{%- endif -%}
+{%- assign dt_end_year = dt_end | slice: 0, 4 -%}
+{%- assign dt_end_idx = dt_end | slice: 5, 2 | plus: 0 | minus: 1 -%}
+{%- assign dt_end_name = dt_months[dt_end_idx] | default: "" -%}
+{%- if dt_end == "present" -%}
+{{ dt_start_name }}&nbsp;{{ dt_start_year }} &ndash; present
+{%- elsif dt_end_name == "" or dt_end == dt_start -%}
+{{ dt_start_name }}&nbsp;{{ dt_start_year }}
+{%- elsif dt_end_year == dt_start_year -%}
+{{ dt_start_name }} &ndash; {{ dt_end_name }}&nbsp;{{ dt_start_year }}
+{%- else -%}
+{{ dt_start_name }}&nbsp;{{ dt_start_year }} &ndash; {{ dt_end_name }}&nbsp;{{ dt_end_year }}
+{%- endif -%}

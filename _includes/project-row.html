@@ -3,7 +3,7 @@
 {%- assign status = p.status | strip -%}
 <tr role="row">
   <th scope="row" role="rowheader" class="c-name"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></th>
-  <td role="cell" class="c-year" data-label="Year">{{ p.date | date: "%Y" }}</td>
+  <td role="cell" class="c-dates" data-label="Dates">{% include dates.html project=p %}</td>
   <td role="cell" class="c-status" data-label="Status">{% include status.html status=status %}</td>
   <td role="cell" class="c-tools" data-label="Tools">{% if p.tools.size > 0 %}{{ p.tools | join: ", " }}{% else %}None listed{% endif %}</td>
   <td role="cell" class="c-summary" data-label="Summary">{{ summary }}</td>

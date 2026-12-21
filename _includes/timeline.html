@@ -1,12 +1,13 @@
 {%- comment -%}
-  The Timeline section of the home page. It lists every published project by its date,
-  oldest first. assets/js/timeline.js adds the time axis and the highlight.
+  The Timeline section of the home page. It lists every published project by its first month
+  (date), oldest first, and shows the months it ran (date to end_date). assets/js/timeline.js
+  adds the time axis with a bar for each project, and the highlight.
   Without JavaScript this is still a plain list, grouped by year.
 {%- endcomment -%}
 {%- assign tl_all = site.projects | sort: "date" -%}
 {%- if tl_all.size > 1 -%}
 {%- assign tl_title = site.data.home.timeline_title | default: "Timeline" -%}
-{%- assign tl_note = site.data.home.timeline_note | default: "Oldest first. Scroll down to move forward through the years. Solid squares are featured projects and hollow squares are other projects." -%}
+{%- assign tl_note = site.data.home.timeline_note | default: "Oldest first. Scroll down to move forward through the years. Each bar runs from the month a project started to the month it ended. Solid bars are featured projects and outlined bars are other projects." -%}
 <section class="wrap section tl-section" id="timeline" aria-labelledby="timeline-title">
   <h2 id="timeline-title">{{ tl_title }}</h2>
   <p class="hint">{{ tl_note }}</p>
@@ -18,6 +19,10 @@
         {%- assign y = p.date | date: "%Y" -%}
         {%- assign summary = p.summary | strip -%}
         {%- assign status = p.status | strip -%}
+        {%- assign tl_end = p.end_date | append: "" | strip | downcase | slice: 0, 7 -%}
+        {%- if tl_end == "" -%}
+          {%- assign tl_end = p.date | date: "%Y-%m" -%}
+        {%- endif -%}
         {%- if y != prev_year -%}
           {%- unless forloop.first %}
         </ol>
@@ -28,11 +33,12 @@
         <ol class="tl-items">
           {%- assign prev_year = y -%}
         {%- endif %}
-          <li class="tl-item{% if p.group == "other" %} is-other{% endif %}" id="tl-{{ p.title | slugify }}" data-date="{{ p.date | date: "%Y-%m-%d" }}">
+          <li class="tl-item{% if p.group == "other" %} is-other{% endif %}" id="tl-{{ p.title | slugify }}" data-date="{{ p.date | date: "%Y-%m-%d" }}" data-end="{{ tl_end }}">
             <span class="tl-node" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-head">
                 <h4 class="tl-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h4>
+                <p class="tl-dates">{% include dates.html project=p %}</p>
                 {%- if status != "" %}
                 <p class="tl-status">{% include status.html status=status %}</p>
                 {%- endif %}
