@@ -3,7 +3,7 @@ title: "Arduino Jack-o'-Lantern"
 summary: "A bucket jack-o'-lantern whose lights and buzzer turn on when someone comes within 90 cm."
 date: 2022-11-01
 status: "Complete"
-group: "small"
+group: "other"
 role: "Designed the circuit and built my own, in a class makerspace project"
 tools:
   - "Arduino"

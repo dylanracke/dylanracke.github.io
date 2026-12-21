@@ -8,12 +8,12 @@ title: Electrical engineering portfolio
 {%- assign interests = site.interests | strip -%}
 {%- assign seeking = site.seeking | strip -%}
 {%- assign everything = site.projects | sort: "date" | reverse -%}
-{%- assign main_projects = everything | where_exp: "p", "p.group != 'small'" -%}
-{%- assign small_projects = everything | where: "group", "small" -%}
-{%- assign large_title = site.data.home.large_title | default: "Large projects" -%}
-{%- assign large_note = site.data.home.large_note | default: "Newest first. Select a project name to open its write-up." -%}
-{%- assign small_title = site.data.home.small_title | default: "Small projects" -%}
-{%- assign small_note = site.data.home.small_note | default: "Smaller programs, builds and designs, newest first." -%}
+{%- assign main_projects = everything | where_exp: "p", "p.group != 'other'" -%}
+{%- assign other_projects = everything | where: "group", "other" -%}
+{%- assign featured_title = site.data.home.featured_title | default: "Featured projects" -%}
+{%- assign featured_note = site.data.home.featured_note | default: "Newest first. Select a project name to open its write-up." -%}
+{%- assign other_title = site.data.home.other_title | default: "Other projects" -%}
+{%- assign other_note = site.data.home.other_note | default: "Other programs, builds and designs, newest first." -%}
 {%- assign chip = site.data.home.chip -%}
 {%- assign gh = site.github_username | default: site.github.repository_nwo | split: "/" | first | strip -%}
 {%- assign li = site.linkedin_url | strip -%}
@@ -136,11 +136,11 @@ title: Electrical engineering portfolio
 {%- endif %}
 
 {%- if main_projects.size > 0 %}
-<section class="wrap section" id="large">
-  <h2>{{ large_title }}</h2>
-  <p class="hint">{{ large_note }}</p>
+<section class="wrap section" id="featured">
+  <h2>{{ featured_title }}</h2>
+  <p class="hint">{{ featured_note }}</p>
   <div class="table-wrap">
-    <table class="projects" role="table" aria-label="{{ large_title | escape }}, newest first">
+    <table class="projects" role="table" aria-label="{{ featured_title | escape }}, newest first">
       <thead role="rowgroup">
         <tr role="row">
           <th scope="col" role="columnheader">Project</th>
@@ -160,12 +160,12 @@ title: Electrical engineering portfolio
 </section>
 {%- endif %}
 
-{%- if small_projects.size > 0 %}
-<section class="wrap section small-section" id="small">
-  <h2>{{ small_title }}</h2>
-  <p class="hint">{{ small_note }}</p>
+{%- if other_projects.size > 0 %}
+<section class="wrap section other-section" id="other">
+  <h2>{{ other_title }}</h2>
+  <p class="hint">{{ other_note }}</p>
   <div class="table-wrap">
-    <table class="projects is-small" role="table" aria-label="{{ small_title | escape }}, newest first">
+    <table class="projects is-other" role="table" aria-label="{{ other_title | escape }}, newest first">
       <thead role="rowgroup">
         <tr role="row">
           <th scope="col" role="columnheader">Project</th>
@@ -176,7 +176,7 @@ title: Electrical engineering portfolio
         </tr>
       </thead>
       <tbody role="rowgroup">
-        {%- for p in small_projects %}
+        {%- for p in other_projects %}
         {% include project-row.html project=p %}
         {%- endfor %}
       </tbody>

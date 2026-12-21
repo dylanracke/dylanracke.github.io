@@ -3,7 +3,7 @@ title: "Digital Calendar in Java"
 summary: "A Java program that checks whether a date is valid, finds leap years, and works out the day of the week."
 date: 2025-09-01
 status: "Complete"
-group: "small"
+group: "other"
 role: "Wrote the program"
 tools:
   - "Java"

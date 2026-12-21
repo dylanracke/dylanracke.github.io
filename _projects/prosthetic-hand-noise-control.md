@@ -6,7 +6,9 @@ status: "Complete"
 published: true # set to false to hide this page
 role: "Individual project for Purdue's first-year engineering MATLAB course"
 tools: ["MATLAB"]
-links: []
+links:
+  - label: "Source code (MATLAB)"
+    url: "https://github.com/dylanracke/dylanracke.github.io/tree/main/code/prosthetic-hand-noise-control"
 ---
 
 A MATLAB program that takes a noisy, simulated muscle signal and decides when a prosthetic hand should open or close.
@@ -43,6 +45,20 @@ I used a simulated signal because I had no EMG sensor, and accuracy can only be 
 - **`movmean`:** smooths the rectified signal into an envelope.
 - **`subplot` and `plot`:** draw the five-panel figure of the stages.
 
+## The code
+
+The program is one main script and six functions, each in its own file. To run it, put all seven files in one folder, open that folder in MATLAB, and type `emgProject`. The source is on [GitHub](https://github.com/dylanracke/dylanracke.github.io/tree/main/code/prosthetic-hand-noise-control), with a short README.
+
+| File | What it does |
+| --- | --- |
+| `emgProject.m` | The main script. Asks for the three inputs, runs every step, prints the results, runs the stress test, and draws the figure. |
+| `getValidNumber.m` | Asks for one number and repeats until it passes the error checks. |
+| `generateEmgSignal.m` | Builds the simulated signal with known squeeze times, noise, 60 Hz hum, and drift. |
+| `fftFilter.m` | Keeps the frequencies between two cutoffs, and can remove one more, using `fft` and `ifft`. |
+| `extractEnvelope.m` | Filters to 20 to 450 Hz with the hum removed, takes the absolute value, and smooths it into an envelope. |
+| `classifyCommands.m` | Turns the envelope into open and close commands with two thresholds. |
+| `scoreCommands.m` | Compares the commands with the true squeezes and returns accuracy, squeezes detected, and close events. |
+
 ## Results
 
 With a noise level of 0.5, 5 squeezes, and a threshold level of 0.5, the program scored 98.4% accuracy. It detected all 5 squeezes and produced no extra close events. The close threshold was 0.608 and the open threshold was 0.502. The program labels 95% or higher "Excellent".
@@ -77,4 +93,4 @@ All of the data is simulated, and the filter was built for the noise I generated
 
 ## How I built it
 
-I chose the project and set its scope, and I ran and tested it in MATLAB. Claude wrote most of the code and the documentation. The code is not published here.
+I chose the project and set its scope, and I ran and tested it in MATLAB. Claude wrote most of the code and the documentation, and the header of each code file says so.

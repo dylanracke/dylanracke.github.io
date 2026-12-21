@@ -142,14 +142,14 @@ a.pin:hover .pin-name { color: var(--accent-ink); text-decoration: underline; te
 .status-in-progress .dot { border-style: dotted; }
 .status-planned .dot { border-style: dashed; }
 
-/* small projects: the same table, quieter. A project joins it with  group: "small"  in its file. */
-.small-section h2 { border-bottom-color: var(--hair); color: var(--graphite); }
-.projects.is-small thead th { background: var(--tint); color: var(--graphite); }
-.projects.is-small tbody td, .projects.is-small tbody th a { color: var(--graphite); }
-.projects.is-small tbody th a:hover { color: var(--bar-deep); }
-.projects.is-small .dot { border-color: var(--graphite); }
-.projects.is-small .status-complete .dot { background: var(--graphite); }
-.projects.is-small .status-prototype .dot { background: linear-gradient(90deg, var(--graphite) 50%, transparent 50%); }
+/* other projects: the same table, quieter. A project joins it with  group: "other"  in its file. */
+.other-section h2 { border-bottom-color: var(--hair); color: var(--graphite); }
+.projects.is-other thead th { background: var(--tint); color: var(--graphite); }
+.projects.is-other tbody td, .projects.is-other tbody th a { color: var(--graphite); }
+.projects.is-other tbody th a:hover { color: var(--bar-deep); }
+.projects.is-other .dot { border-color: var(--graphite); }
+.projects.is-other .status-complete .dot { background: var(--graphite); }
+.projects.is-other .status-prototype .dot { background: linear-gradient(90deg, var(--graphite) 50%, transparent 50%); }
 .badge { display: inline-block; padding: 1px 10px; border: 1px solid var(--hair); border-radius: 999px; background: var(--tint); color: var(--graphite); font-size: 14px; font-weight: 600; }
 
 /* ---------- footer ---------- */

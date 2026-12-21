@@ -3,7 +3,7 @@ title: "RC Car"
 summary: "A remote-controlled toy car for Maker Faire 2023, built from Arduino kit parts. Its speed was measured at about 3.18 m/s."
 date: 2023-04-15
 status: "Complete"
-group: "small"
+group: "other"
 tools:
   - "Arduino kit"
   - "Distance sensor"
