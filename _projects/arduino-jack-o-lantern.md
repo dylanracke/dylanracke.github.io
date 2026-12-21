@@ -1,5 +1,5 @@
 ---
-title: "Arduino jack-o'-lantern"
+title: "Arduino Jack-o'-Lantern"
 summary: "A bucket jack-o'-lantern whose lights and buzzer turn on when someone comes within 90 cm."
 date: 2022-11-01
 status: "Complete"
