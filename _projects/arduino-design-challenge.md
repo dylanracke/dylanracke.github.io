@@ -1,5 +1,5 @@
 ---
-title: "Arduino design challenge"
+title: "Arduino Design Challenge"
 summary: "A Tinkercad circuit that reads a photoresistor and an ultrasonic sensor and drives a buzzer and two LEDs."
 date: 2024-03-01
 status: "Design"
