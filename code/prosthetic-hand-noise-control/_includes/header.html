@@ -1,0 +1,16 @@
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-dot" aria-hidden="true"></span>{{ site.title }}</a>
+    <nav aria-label="Main">
+      <a href="{{ '/#projects' | relative_url }}"{% if page.url == "/" or page.collection == "projects" %} aria-current="page"{% endif %}>Projects</a>
+      {%- if site.projects.size > 1 %}
+      <a href="{{ '/#timeline' | relative_url }}">Timeline</a>
+      {%- endif %}
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+      {%- assign resume = site.static_files | where_exp: "f", "f.path contains 'Dylan_Racke_Resume.pdf'" | first %}
+      {%- if resume %}
+      <a href="{{ resume.path | relative_url }}">Resume</a>
+      {%- endif %}
+    </nav>
+  </div>
+</header>
