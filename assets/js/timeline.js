@@ -1,7 +1,9 @@
 // The timeline on the home page.
-// Builds a time axis above the project list, slides a cursor along it as you scroll,
-// and highlights the project that is in view. Without JavaScript the list still works
-// as a plain list grouped by year, so nothing is lost if this file does not load.
+// Builds a panel above the project list: the project in focus, and a ruler with a bar for every project.
+// A bar starts in the month the project started and ends with the month it ended, so its length shows how
+// long the project ran. The panel stays at the top of the screen while the timeline is in view. A cursor
+// slides along the ruler as you scroll, and the project in view is highlighted. Without JavaScript the
+// list still works as a plain list grouped by year, so nothing is lost if this file does not load.
 (function () {
   var root = document.querySelector('[data-timeline]');
   if (!root) return;
@@ -11,7 +13,7 @@
 
   function parse(text) {
     var p = String(text).split('-');
-    return Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    return Date.UTC(+p[0], +p[1] - 1, p[2] ? +p[2] : 1);
   }
   function make(tag, cls) {
     var el = document.createElement(tag);
@@ -19,19 +21,41 @@
     return el;
   }
 
-  // each project's date, in the same order as the list (the list is sorted oldest first)
+  // each project's first day, in the same order as the list (the list is sorted oldest first)
   var times = items.map(function (item) { return parse(item.getAttribute('data-date')); });
   for (var n = 0; n < times.length; n++) {
     if (isNaN(times[n])) return;
   }
-  var first = Math.min.apply(null, times);
-  var last = Math.max.apply(null, times);
-  var firstYear = new Date(first).getUTCFullYear();
-  var lastYear = new Date(last).getUTCFullYear();
 
-  // the axis covers whole years, from January of the first to January after the last
+  // The day each project ended: the first day of the month after its last month.
+  // A project still going ("present") runs up to today. A missing or odd end counts as one month.
+  var today = Date.now();
+  var ongoing = [];
+  var ends = items.map(function (item, k) {
+    var text = String(item.getAttribute('data-end') || '').trim().toLowerCase();
+    var s = new Date(times[k]);
+    var oneMonth = Date.UTC(s.getUTCFullYear(), s.getUTCMonth() + 1, 1);
+    if (text === 'present') {
+      ongoing[k] = true;
+      return Math.max(today, times[k]);
+    }
+    ongoing[k] = false;
+    var p = text.split('-');
+    var e = Date.UTC(+p[0], +p[1], 1);
+    return (isNaN(e) || e <= times[k]) ? oneMonth : e;
+  });
+
+  var firstYear = new Date(Math.min.apply(null, times)).getUTCFullYear();
+  var lastYear = firstYear;
+  for (n = 0; n < times.length; n++) {
+    var lastDay = ongoing[n] ? times[n] : Math.max(ends[n] - 1, times[n]);
+    lastYear = Math.max(lastYear, new Date(lastDay).getUTCFullYear());
+  }
+
+  // the ruler covers whole years, from January of the first to January after the last
   var t0 = Date.UTC(firstYear, 0, 1);
   var t1 = Date.UTC(lastYear + 1, 0, 1);
+  for (n = 0; n < ends.length; n++) ends[n] = Math.min(ends[n], t1);
   function pct(t) { return (t - t0) / (t1 - t0) * 100; }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,14 +96,46 @@
     var box = items[k].getBoundingClientRect();
     window.scrollTo({ top: scrollFor(m.ramp, (box.top + box.bottom) / 2 + m.scroll), behavior: reduce ? 'auto' : 'smooth' });
   }
+  // the first project that started in that year, or the next one after it if none did
   function firstOfYear(year) {
     for (var k = 0; k < items.length; k++) {
-      if (new Date(times[k]).getUTCFullYear() === year) return k;
+      if (new Date(times[k]).getUTCFullYear() >= year) return k;
     }
-    return -1;
+    return items.length - 1;
   }
 
-  // draw the axis: a baseline, a tick for every year and quarter, and a label for every year
+  // the words for the readout at the top of the panel, one entry per project
+  function words(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  var info = items.map(function (item, k) {
+    return {
+      title: words(item.querySelector('.tl-title a')),
+      dates: words(item.querySelector('.tl-dates')) || String(new Date(times[k]).getUTCFullYear()),
+      status: words(item.querySelector('.tl-status'))
+    };
+  });
+  var readout = make('div', 'tl-readout');
+  var nowTitle = make('p', 'tl-now');
+  var nowMeta = make('p', 'tl-meta');
+  var nowDates = make('span', 'tl-meta-dates');
+  var nowStatus = make('span', 'tl-meta-status');
+  nowMeta.appendChild(nowDates);
+  nowMeta.appendChild(nowStatus);
+  readout.appendChild(nowTitle);
+  readout.appendChild(nowMeta);
+  axis.appendChild(readout);
+
+  var shown = -1;
+  function showNow(k) {
+    if (k === shown) return;
+    shown = k;
+    nowTitle.textContent = info[k].title;
+    nowDates.textContent = info[k].dates;
+    nowStatus.textContent = info[k].status;
+    nowStatus.hidden = !info[k].status;
+  }
+  showNow(0);
+
+  // draw the ruler: a baseline, a tick for every year and quarter, and a label for every year
   var track = make('div', 'tl-track');
   track.appendChild(make('span', 'tl-base'));
   var yearLabels = {};
@@ -106,14 +162,21 @@
     track.appendChild(label);
   }
 
-  // one mark per project, at its date; hollow for the "other" projects
+  // One bar per project, from its first month to its last; outlined for the "other" projects.
+  // A project that is still going ends in an arrow. A bar hangs from a short stem at its start,
+  // so that bars that overlap in time can sit on a second row.
+  var stems = [];
   var marks = items.map(function (item, k) {
-    var mark = make('span', item.className.indexOf('is-other') > -1 ? 'tl-mark is-other' : 'tl-mark');
-    var link = item.querySelector('.tl-title a');
+    var cls = 'tl-mark' + (item.className.indexOf('is-other') > -1 ? ' is-other' : '') + (ongoing[k] ? ' is-ongoing' : '');
+    var mark = make('span', cls);
+    var stem = make('span', 'tl-stem');
     mark.style.left = pct(times[k]) + '%';
-    mark.title = (link ? link.textContent : '') + ', ' + new Date(times[k]).getUTCFullYear();
+    stem.style.left = pct(times[k]) + '%';
+    mark.title = info[k].title + ', ' + info[k].dates;
     mark.addEventListener('click', function () { go(k); });
+    track.appendChild(stem);
     track.appendChild(mark);
+    stems.push(stem);
     return mark;
   });
 
@@ -121,6 +184,30 @@
   track.appendChild(cursor);
   axis.appendChild(track);
   axis.hidden = false;
+
+  // Give each bar its length, then put it on the first row where it does not touch the bar before it.
+  // A one-month project would be a sliver, so no bar is shorter than it is tall. Bars that touch are
+  // drawn 2px apart. This depends on the width of the ruler, so it is redone when the window changes size.
+  function layoutMarks() {
+    var width = track.clientWidth;
+    if (!width) return;
+    var least = marks[0].offsetHeight;
+    var head = Math.round(least / 2);
+    var rowEnd = [-1000, -1000];
+    for (var k = 0; k < marks.length; k++) {
+      var x0 = pct(times[k]) / 100 * width;
+      var x1 = pct(ends[k]) / 100 * width;
+      var arrow = ongoing[k] ? head : 0;
+      var body = Math.max(x1 - x0 - 2 - arrow, least);
+      var row = 0;
+      if (x0 < rowEnd[0] + 1 && (x0 >= rowEnd[1] + 1 || rowEnd[1] < rowEnd[0])) row = 1;
+      rowEnd[row] = x0 + body + arrow;
+      marks[k].style.width = body + 'px';
+      marks[k].style.setProperty('--lane', row);
+      stems[k].style.setProperty('--lane', row);
+    }
+  }
+  layoutMarks();
 
   var active = -1;
   var currentYear = null;
@@ -153,6 +240,10 @@
       }
     }
 
+    // At the very bottom of the page the last project stays lit while a good part of it still shows below the panel.
+    // (On a small phone the footer can leave it too far from the focus line to count.)
+    if (best === -1 && m.scroll >= m.ramp.max - 2 && bottoms[end] > axis.getBoundingClientRect().bottom + 40 && tops[end] < m.vh) best = end;
+
     // the date under the cursor: it slides from one project's date to the next as you scroll between them
     var t = times[0];
     if (focus >= mids[end]) {
@@ -179,7 +270,12 @@
       active = best;
     }
 
-    var year = new Date(t).getUTCFullYear();
+    // the readout names the project in focus; before the first or after the last it keeps the nearest one
+    showNow(best > -1 ? best : (focus < tops[0] ? 0 : end));
+
+    // the year label that is lit follows the cursor's date to the nearest day, so a cursor resting on
+    // 1 January reads as the new year even if it is a hair short of it
+    var year = new Date(Math.round(t / 864e5) * 864e5).getUTCFullYear();
     if (year !== currentYear) {
       if (yearLabels[currentYear]) yearLabels[currentYear].classList.remove('is-current');
       if (yearLabels[year]) yearLabels[year].classList.add('is-current');
@@ -194,8 +290,8 @@
   }
 
   window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request);
-  window.addEventListener('load', request);
+  window.addEventListener('resize', function () { layoutMarks(); request(); });
+  window.addEventListener('load', function () { layoutMarks(); request(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(request);
   request();
 })();
