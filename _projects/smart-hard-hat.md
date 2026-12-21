@@ -1,5 +1,5 @@
 ---
-title: "Smart hard hat"
+title: "Smart Hard Hat"
 summary: "A team project for Maker Faire 2026 on warning workers about hazards near machinery. I planned and built the prototype."
 date: 2026-04-15
 status: "Prototype"
