@@ -1,0 +1,55 @@
+{%- comment -%}
+  The Timeline section of the home page. It lists every published project by its date,
+  oldest first. assets/js/timeline.js adds the time axis and the highlight.
+  Without JavaScript this is still a plain list, grouped by year.
+{%- endcomment -%}
+{%- assign tl_all = site.projects | sort: "date" -%}
+{%- if tl_all.size > 1 -%}
+{%- assign tl_title = site.data.home.timeline_title | default: "Timeline" -%}
+{%- assign tl_note = site.data.home.timeline_note | default: "Oldest first. Scroll down to move forward through the years. Solid squares are featured projects and hollow squares are other projects." -%}
+<section class="wrap section tl-section" id="timeline" aria-labelledby="timeline-title">
+  <h2 id="timeline-title">{{ tl_title }}</h2>
+  <p class="hint">{{ tl_note }}</p>
+  <div class="tl" data-timeline>
+    <div class="tl-axis" data-axis aria-hidden="true" hidden></div>
+    <ol class="tl-years">
+      {%- assign prev_year = "" -%}
+      {%- for p in tl_all -%}
+        {%- assign y = p.date | date: "%Y" -%}
+        {%- assign summary = p.summary | strip -%}
+        {%- assign status = p.status | strip -%}
+        {%- if y != prev_year -%}
+          {%- unless forloop.first %}
+        </ol>
+      </li>
+          {%- endunless %}
+      <li class="tl-group">
+        <h3 class="tl-year">{{ y }}</h3>
+        <ol class="tl-items">
+          {%- assign prev_year = y -%}
+        {%- endif %}
+          <li class="tl-item{% if p.group == "other" %} is-other{% endif %}" id="tl-{{ p.title | slugify }}" data-date="{{ p.date | date: "%Y-%m-%d" }}">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-card">
+              <div class="tl-head">
+                <h4 class="tl-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h4>
+                {%- if status != "" %}
+                <p class="tl-status">{% include status.html status=status %}</p>
+                {%- endif %}
+              </div>
+              <div class="tl-body">
+                <p class="tl-summary">{{ summary }}</p>
+                {%- if p.tools.size > 0 %}
+                <p class="tl-tools">{{ p.tools | join: ", " }}</p>
+                {%- endif %}
+              </div>
+            </div>
+          </li>
+      {%- endfor %}
+        </ol>
+      </li>
+    </ol>
+  </div>
+</section>
+<script src="{{ '/assets/js/timeline.js' | relative_url }}" defer></script>
+{%- endif -%}
