@@ -1,6 +1,6 @@
 ---
 title: "Smart Hard Hat"
-summary: "A hard hat design that warns workers of nearby hazards, with a limited prototype that could tell when something was close."
+summary: "A hard hat design that warns workers of nearby hazards, with a limited prototype that could tell when something was close. Created for Maker Faire 2026."
 date: 2026-03-01
 end_date: "2026-05"
 status: "Prototype"
