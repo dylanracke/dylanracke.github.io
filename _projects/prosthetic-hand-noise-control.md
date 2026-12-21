@@ -6,7 +6,7 @@ end_date: "2026-12"
 status: "Complete"
 published: true # set to false to hide this page
 role: "Individual project for Purdue's first-year engineering MATLAB course"
-tools: ["MATLAB", "FFT filtering (fft, ifft)", "Moving average (movmean)", "Envelope detection", "Hysteresis thresholds", "Simulated EMG signal", "Stress testing"]
+tools: ["MATLAB", "FFT filtering (fft, ifft)", "Moving average (movmean)", "Envelope detection", "Simulated EMG signal", "Stress testing"]
 links:
   - label: "Source code (MATLAB)"
     url: "https://github.com/dylanracke/dylanracke.github.io/tree/main/code/prosthetic-hand-noise-control"
