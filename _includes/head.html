@@ -1,0 +1,26 @@
+{%- assign gh = site.github_username | default: site.github.repository_nwo | split: "/" | first | strip -%}
+{%- assign origin = site.url | strip -%}
+{%- if origin == "" and gh != "" -%}
+  {%- assign origin = "https://" | append: gh | append: ".github.io" -%}
+{%- endif -%}
+{%- assign desc = page.summary | default: site.description -%}
+{%- assign social = page.image | default: "/assets/img/social.png" -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+<meta name="description" content="{{ desc | strip_html | strip_newlines | truncate: 200 | escape }}">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/b612-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/b612-latin-700-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
+<meta property="og:description" content="{{ desc | strip_html | strip_newlines | truncate: 200 | escape }}">
+{%- if origin != "" %}
+<link rel="canonical" href="{{ origin }}{{ site.baseurl }}{{ page.url }}">
+<meta property="og:url" content="{{ origin }}{{ site.baseurl }}{{ page.url }}">
+<meta property="og:image" content="{{ origin }}{{ site.baseurl }}{{ social }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- endif %}

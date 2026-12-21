@@ -1,0 +1,88 @@
+---
+layout: default
+title: Electrical engineering portfolio
+---
+{%- assign lead = site.lead | strip -%}
+{%- assign school = site.school | strip -%}
+{%- assign degree = site.degree | strip -%}
+{%- assign interests = site.interests | strip -%}
+{%- assign seeking = site.seeking | strip -%}
+{%- assign everything = site.projects | sort: "date" | reverse -%}
+{%- assign featured = everything | where: "featured", true -%}
+{%- assign others = everything | where_exp: "p", "p.featured != true" -%}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>{{ site.title }}</h1>
+      {%- if lead != "" %}
+      <p class="lead">{{ lead }}</p>
+      {%- endif %}
+      <dl class="facts">
+        {%- if school != "" %}
+        <div><dt>School</dt><dd>{{ school }}</dd></div>
+        {%- endif %}
+        {%- if degree != "" %}
+        <div><dt>Degree</dt><dd>{{ degree }}</dd></div>
+        {%- endif %}
+        {%- if interests != "" %}
+        <div><dt>Interests</dt><dd>{{ interests }}</dd></div>
+        {%- endif %}
+        {%- if seeking != "" %}
+        <div><dt>Looking for</dt><dd>{{ seeking }}</dd></div>
+        {%- endif %}
+      </dl>
+      <div class="actions">{% include links.html %}</div>
+    </div>
+
+    <figure class="scope">
+      <svg viewBox="0 0 600 232" role="img" aria-label="Timing diagram of one UART byte, 0x44, sent at 115200 baud with 8 data bits, no parity, and 1 stop bit.">
+        <g class="wf-grid">
+          <path d="M60 28V168M108 28V168M156 28V168M204 28V168M252 28V168M300 28V168M348 28V168M396 28V168M444 28V168M492 28V168M540 28V168"/>
+          <path class="wf-level" d="M0 56H600M0 136H600"/>
+        </g>
+        <path class="wf-trace" d="M0 56H60V136H204V56H252V136H396V56H444V136H492V56H600"/>
+        <g class="wf-labels">
+          <text x="12" y="44">TX</text>
+          <text x="84" y="190" text-anchor="middle">start</text>
+          <text x="132" y="190" text-anchor="middle">D0</text>
+          <text x="180" y="190" text-anchor="middle">D1</text>
+          <text x="228" y="190" text-anchor="middle">D2</text>
+          <text x="276" y="190" text-anchor="middle">D3</text>
+          <text x="324" y="190" text-anchor="middle">D4</text>
+          <text x="372" y="190" text-anchor="middle">D5</text>
+          <text x="420" y="190" text-anchor="middle">D6</text>
+          <text x="468" y="190" text-anchor="middle">D7</text>
+          <text x="516" y="190" text-anchor="middle">stop</text>
+          <path class="wf-dim" d="M60 208H108M60 202V214M108 202V214"/>
+          <text x="84" y="228" text-anchor="middle">8.68 &micro;s</text>
+        </g>
+      </svg>
+      <figcaption>One byte (0x44) at 115200 baud, 8N1.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap section" id="projects">
+  <h2>Projects</h2>
+  {%- if everything.size == 0 %}
+  <p class="empty">No projects are published yet. Add a file to the <code>_projects</code> folder to create the first one.</p>
+  {%- endif %}
+  {%- if featured.size > 0 %}
+  <ul class="plates">
+    {%- for p in featured %}
+    {% include project-plate.html project=p %}
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- if others.size > 0 %}
+  {%- if featured.size > 0 %}
+  <h3 class="sub">More projects</h3>
+  {%- endif %}
+  <ul class="ledger">
+    {%- for p in others %}
+    {% include project-row.html project=p %}
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>

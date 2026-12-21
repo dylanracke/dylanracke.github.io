@@ -1,0 +1,43 @@
+# Settings for your portfolio site.
+# You only need to touch the lines marked EDIT. Keep the quotation marks.
+
+title: "Dylan Racke"
+description: "Portfolio of Dylan Racke, an electrical engineering student at Purdue University working on embedded systems, digital design, and robotics."
+
+# EDIT: your GitHub username (the part of your address before .github.io).
+# Leave it as "" and the site will try to find it on its own.
+github_username: ""
+
+# EDIT: your LinkedIn profile address.
+linkedin_url: "https://www.linkedin.com/in/dylan-racke/"
+
+# EDIT: the text at the top of the home page. Set a line to "" to hide it.
+lead: "Electrical engineering student building embedded systems and robots."
+school: "Purdue University"
+degree: "BS, Electrical Engineering. Expected May 2029."
+interests: "Embedded systems, digital design, and control systems."
+seeking: "Summer 2027 hardware and embedded internships."
+
+# Your resume: upload a PDF named Dylan_Racke_Resume.pdf into the
+# assets/docs folder and a Resume button appears by itself.
+
+# ---------------------------------------------------------------
+# Below this line is plumbing. You can leave it alone.
+# ---------------------------------------------------------------
+
+future: true
+markdown: kramdown
+exclude:
+  - README.md
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project

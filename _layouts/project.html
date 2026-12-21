@@ -1,0 +1,44 @@
+---
+layout: default
+---
+{%- assign summary = page.summary | strip -%}
+{%- assign status = page.status | strip -%}
+{%- assign role = page.role | strip -%}
+{%- assign cover = page.image | strip -%}
+<article class="wrap project">
+  <header class="project-head">
+    <p class="crumb"><a href="{{ '/#projects' | relative_url }}">Projects</a></p>
+    <h1>{{ page.title }}</h1>
+    {%- if summary != "" %}
+    <p class="lead">{{ summary }}</p>
+    {%- endif %}
+  </header>
+
+  <dl class="titleblock">
+    {%- if status != "" %}
+    <div><dt>Status</dt><dd>{% include status.html status=status %}</dd></div>
+    {%- endif %}
+    <div><dt>Year</dt><dd>{{ page.date | date: "%Y" }}</dd></div>
+    {%- if role != "" %}
+    <div><dt>My role</dt><dd>{{ role }}</dd></div>
+    {%- endif %}
+    {%- if page.tools.size > 0 %}
+    <div class="wide"><dt>Tools</dt><dd>{{ page.tools | join: ", " }}</dd></div>
+    {%- endif %}
+    {%- if page.links.size > 0 %}
+    <div class="wide"><dt>Links</dt><dd class="links">
+      {%- for l in page.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
+    </dd></div>
+    {%- endif %}
+  </dl>
+
+  {%- if cover != "" %}
+  <figure class="cover">
+    <img src="{{ cover | relative_url }}" alt="{{ page.image_alt | escape }}">
+  </figure>
+  {%- endif %}
+
+  <div class="prose">
+{{ content }}
+  </div>
+</article>

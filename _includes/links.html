@@ -1,0 +1,12 @@
+{%- assign gh = site.github_username | default: site.github.repository_nwo | split: "/" | first | strip -%}
+{%- assign li = site.linkedin_url | strip -%}
+{%- assign resume = site.static_files | where_exp: "f", "f.path contains 'Dylan_Racke_Resume.pdf'" | first -%}
+{%- if resume -%}
+<a class="is-primary" href="{{ resume.path | relative_url }}">Resume (PDF)</a>
+{%- endif -%}
+{%- if li != "" -%}
+<a href="{{ li }}" rel="me noopener">LinkedIn</a>
+{%- endif -%}
+{%- if gh != "" -%}
+<a href="https://github.com/{{ gh }}" rel="me noopener">GitHub</a>
+{%- endif -%}

@@ -1,0 +1,13 @@
+{%- assign gh = site.github_username | default: site.github.repository_nwo | split: "/" | first | strip -%}
+<footer class="foot">
+  <div class="wrap">
+    <dl class="titleblock foot-block">
+      <div><dt>Name</dt><dd>{{ site.title }}</dd></div>
+      <div><dt>Updated</dt><dd>{{ site.time | date: "%B %Y" }}</dd></div>
+      <div class="grow"><dt>Find me</dt><dd class="links">{% include links.html %}</dd></div>
+      {%- if gh != "" %}
+      <div><dt>Site code</dt><dd class="links"><a href="https://github.com/{{ gh }}/{{ gh }}.github.io">View on GitHub</a></dd></div>
+      {%- endif %}
+    </dl>
+  </div>
+</footer>

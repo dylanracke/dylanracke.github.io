@@ -1,0 +1,13 @@
+{%- assign p = include.project -%}
+{%- assign summary = p.summary | strip -%}
+<li class="row">
+  <p class="row-year">{{ p.date | date: "%Y" }}</p>
+  <div class="row-main">
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    {%- if summary != "" %}
+    <p class="row-summary">{{ summary }}</p>
+    {%- endif %}
+  </div>
+  <p class="row-tools">{{ p.tools | join: ", " }}</p>
+  <p class="row-status">{% include status.html status=p.status %}</p>
+</li>

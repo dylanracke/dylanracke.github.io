@@ -1,0 +1,18 @@
+{%- assign p = include.project -%}
+{%- assign summary = p.summary | strip -%}
+{%- assign shot = p.image | strip -%}
+<li class="plate">
+  {%- if shot != "" %}
+  <img class="plate-shot" src="{{ shot | relative_url }}" alt="{{ p.image_alt | escape }}">
+  {%- endif %}
+  <div class="plate-body">
+    <p class="plate-meta"><span>{{ p.date | date: "%Y" }}</span> {% include status.html status=p.status %}</p>
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    {%- if summary != "" %}
+    <p class="plate-summary">{{ summary }}</p>
+    {%- endif %}
+    {%- if p.tools.size > 0 %}
+    <p class="plate-tools">{{ p.tools | join: ", " }}</p>
+    {%- endif %}
+  </div>
+</li>
