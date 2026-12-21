@@ -1,5 +1,5 @@
 ---
-title: "Optical spectrometer"
+title: "Optical Spectrometer"
 summary: "A team spectrometer for Maker Faire 2025, built to show the wavelength of a color of light as a graph on an LCD. I wrote the Arduino code."
 date: 2025-05-15
 status: "Prototype"
