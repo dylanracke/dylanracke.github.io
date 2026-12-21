@@ -1,7 +1,8 @@
 ---
 title: "Optical Spectrometer"
 summary: "A team spectrometer prototype for Maker Faire 2025. My job was mostly the Arduino code, and I also worked on the hardware and the base 3D model."
-date: 2025-05-15
+date: 2025-03-01
+end_date: "2025-05"
 status: "Prototype"
 role: "Mostly the Arduino code, plus hardware and the base 3D model, on a team of 3"
 tools: ["Arduino Uno", "Elegoo TFT LCD", "Photoresistor", "Servo", "Diffraction grating", "LED strip", "Adafruit libraries", "Breadboard", "3D printing", "Soldering"]

@@ -1,7 +1,8 @@
 ---
 title: "Prosthetic Hand Noise Control"
 summary: "A MATLAB program that cleans a simulated muscle signal and turns it into open and close commands for a prosthetic hand."
-date: 2026-11-15
+date: 2026-11-01
+end_date: "2026-12"
 status: "Complete"
 published: true # set to false to hide this page
 role: "Individual project for Purdue's first-year engineering MATLAB course"

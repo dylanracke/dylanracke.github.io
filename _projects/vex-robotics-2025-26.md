@@ -1,7 +1,8 @@
 ---
 title: "VEX Robotics Notebook"
 summary: "I made the 253-page engineering notebook for VEX V5 team 38535B (Burger Bot): design, code, testing and tournaments."
-date: 2025-10-01
+date: 2025-08-01
+end_date: "2026-05"
 status: "Complete"
 role: "Head of documentation and notebook manager. Helped with the robot's intake mechanisms and autonomous code."
 tools: ["Google Slides", "Canva", "Trianglify", "C++ (PROS)"]

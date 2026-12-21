@@ -1,7 +1,8 @@
 ---
 title: "T-Shirt Cannon"
 summary: "A compressed-air T-shirt cannon built with my group for Maker Faire 2024 from PVC pipe. It launched a shirt about half a soccer field."
-date: 2024-04-15
+date: 2024-03-01
+end_date: "2024-05"
 status: "Complete"
 role: "Helped with every part of the build; my group did not divide the work"
 tools: ["PVC pipe", "1-inch in-line sprinkler valve", "Pressure gauge", "Epoxy", "Glue", "Drill"]

@@ -1,7 +1,8 @@
 ---
 title: "Smart Hard Hat"
 summary: "A hard hat design that warns workers of nearby hazards, with a limited prototype that could tell when something was close."
-date: 2026-04-15
+date: 2026-03-01
+end_date: "2026-05"
 status: "Prototype"
 role: "Vision and embedded C++, prototype planning and construction, presentation, and final documents, on a team of 4"
 tools: ["C++", "XIAO ESP32S3 Sense", "OV2640 camera", "Arduino", "Breadboard", "Decision matrix"]

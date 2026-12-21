@@ -1,7 +1,8 @@
 ---
 title: "Arduino Design Challenge"
 summary: "A Tinkercad design that warns a driver about an object ahead at night, using a photoresistor, an ultrasonic sensor, a buzzer, and two LEDs."
-date: 2024-03-01
+date: 2024-10-01
+end_date: "2024-10"
 status: "Design"
 group: "other"
 role: "Individual design challenge: problem, concepts, circuit, and evaluation"

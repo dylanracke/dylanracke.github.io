@@ -1,7 +1,8 @@
 ---
 title: "Aesthetic Myoelectric Prosthetic Hand"
 summary: "A Purdue EPICS project since 2023: a muscle-controlled display hand for the Weldon School of BME. I joined in 2026 as Mechanical Systems Lead."
-date: 2026-08-15
+date: 2026-08-01
+end_date: "present"
 status: "In progress"
 role: "Mechanical Systems Lead, on a team of 6 (3 mechanical, 3 electrical)"
 tools:
