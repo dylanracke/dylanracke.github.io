@@ -5,7 +5,7 @@ date: 2025-08-01
 end_date: "2026-05"
 status: "Complete"
 role: "Head of documentation and notebook manager. Helped with the robot's intake mechanisms and autonomous code."
-tools: ["Google Slides", "Canva", "Trianglify", "C++ (PROS)"]
+tools: ["Google Slides", "Canva", "Trianglify", "C++ (PROS)", "Fusion 360", "VEXcode", "VEX V5"]
 links:
   - label: "Original write-up"
     url: "https://dylanracke.wordpress.com/vex-robotics-documentation/"
