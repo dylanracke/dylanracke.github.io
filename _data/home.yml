@@ -4,18 +4,19 @@
 # The Description section. One paragraph per line.
 description:
   - "I'm a first-year electrical engineering student at Purdue University. I'm interested in embedded systems, digital design, and control systems."
-  - "At Purdue I am part of the BME student team as a Mechanical Systems Lead in the EPICS program, working on a muscle-controlled prosthetic hand for display. I am also an internal cabinet member within the Society of Asian Scientists & Engineers, Purdue Chapter."
+  - "At Purdue I am on the mechanical team of a BME student team in the EPICS program, working on a muscle-controlled prosthetic hand for display. I am also an internal cabinet member within the Society of Asian Scientists & Engineers, Purdue Chapter."
   - "In high school I built a project for my school's Maker Faire every year from 2023 to 2026 and was part of its VEX robotics program. The tables below list each project with its tools and a short summary. Other projects are in their own section at the end."
 
 # The Features section. One short line per feature.
 # Only list something if one of your project pages shows it.
 features:
   - "Arduino projects that sense distance and light and drive LEDs and a buzzer"
-  - "Arduino code for an LCD graph, a servo, and a photoresistor on a team-built spectrometer"
+  - "Arduino code that turns a wavelength formula into a servo angle and shows the calculated wavelength on an LCD, on a team-built spectrometer"
   - "Circuit design in Tinkercad Circuits and 3D modeling in Fusion 360"
   - "A measured speed for an Arduino-kit car, recorded in Vernier Graphical Analysis"
   - "Embedded C++ and camera vision for the prototype of a team-designed smart hard hat"
   - "Mechanical design contributions to a student team's muscle-controlled prosthetic hand (in progress)"
+  - "Basic checks with an oscilloscope and a multimeter while supporting that team's electrical subteam"
 
 # The two project sections on the home page.
 # A project is featured unless its file has the line  group: "other"
