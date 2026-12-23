@@ -5,8 +5,11 @@ title: "Dylan Racke"
 description: "Portfolio of Dylan Racke, an electrical engineering student at Purdue University working on embedded systems, digital design, and robotics."
 
 # EDIT: your GitHub username (the part of your address before .github.io).
-# Leave it as "" and the site will try to find it on its own.
-github_username: ""
+github_username: "dylanracke"
+
+# The address of the finished site. Link previews use it (the title and picture that show up when
+# someone shares your site), and so does the canonical address that search engines read.
+url: "https://dylanracke.github.io"
 
 # EDIT: your LinkedIn profile address.
 linkedin_url: "https://www.linkedin.com/in/dylan-racke/"
