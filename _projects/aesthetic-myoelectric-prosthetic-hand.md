@@ -1,6 +1,6 @@
 ---
 title: "Aesthetic Myoelectric Prosthetic Hand"
-summary: "A Purdue EPICS project since 2023: a muscle-controlled display hand for the Weldon School of BME. I joined in 2026 as Mechanical Systems Lead."
+summary: "A Purdue EPICS project since 2023: a muscle-controlled display hand for the Weldon School of BME. I joined in 2026 as a Mechanical Systems Lead."
 date: 2026-08-01
 end_date: "present"
 status: "In progress"
@@ -15,7 +15,7 @@ links: []
 
 The Aesthetic Myoelectric Prosthetic Hand (AMP) is a long-running project in Purdue's EPICS program, a service-learning design program in which student teams partner with community organizations. It is a display hand for the Weldon School of Biomedical Engineering. A myoelectric hand is controlled by the electrical signals a person's muscles make. This one is meant as a hands-on way for biomedical engineering students to see biosignal processing, sensor integration, and prosthetic design in one device. It also has to look good.
 
-The project began in 2023. I joined in August 2026 as the Mechanical Systems Lead, on a team of 6: 3 on the mechanical side and 3 on the electrical side.
+The project began in 2023. I joined in August 2026 as one of the Mechanical Systems Leads, on a team of 6: 3 on the mechanical side and 3 on the electrical side.
 
 <figure>
   <img src="/assets/img/aesthetic-myoelectric-prosthetic-hand/design-render.jpg" alt="Illustration of the display setup: a dark hand on an angled base, white strings running from the hand to servo motors on a black plate, a green control board, and two electrode pads.">
