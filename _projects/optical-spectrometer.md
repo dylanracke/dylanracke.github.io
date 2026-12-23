@@ -7,15 +7,13 @@ status: "Prototype"
 role: "Mostly the Arduino code, plus hardware and the base 3D model, on a team of 3"
 tools: ["Arduino Uno", "Elegoo TFT LCD", "Photoresistor", "Servo", "Diffraction grating", "LED strip", "Adafruit libraries", "Breadboard", "3D printing", "Soldering"]
 links:
-  - label: "Original write-up"
-    url: "https://dylanracke.wordpress.com/maker-faire-2025/"
   - label: "Project video"
     url: "https://www.youtube.com/watch?v=gQXa2NqEIP0"
 ---
 
 A spectrometer built by a team of 3 for Maker Faire 2025. To get a budget, the team proposed the idea to its engineering teachers. The goal was a low-cost instrument that shows the wavelength of a color of light as a graph on an LCD screen.
 
-I was assigned the coding role, and my job was mostly the code. I also worked on the hardware and the base 3D model. At Maker Faire the hardware did not work, so the LCD showed only the calculated wavelength and servo angle, not a reading from the photoresistor. This page does not claim any measured accuracy.
+I was assigned the coding role, and my job was mostly the code. I also co-authored the team's technical proposal and parts budget, and worked on the hardware and the base 3D model. At Maker Faire the hardware did not work, so the LCD showed only the calculated wavelength and servo angle, not a reading from the photoresistor. This page does not claim any measured accuracy.
 
 ## How it was designed to work
 
@@ -65,7 +63,7 @@ The team 3D printed the housing. The proposal called for black filament, to mini
   <figcaption>Figure 2. Top view of the housing model, as rendered. The tray has corner holes, small tabs, a large round opening and a curved inner wall.</figcaption>
 </figure>
 
-The write-up calls the housing a lunchbox and says everything fit when it was printed. It also says a smaller, simpler print would have been better than the bulky box.
+The original write-up calls the housing a lunchbox and says everything fit when it was printed. It also says a smaller, simpler print would have been better than the bulky box.
 
 ## Build log
 
@@ -95,12 +93,12 @@ The photo below is from May 13, the date shown on the LCD.
 
 - **Libraries.** The code used 9 libraries, and the team had not planned for how much compiling that needed. On May 13 the Adafruit versions finally matched and the LCD showed a graph.
 - **Board.** The circuit started on an Elegoo Arduino board. Compiling problems led the team to switch to an Arduino Uno.
-- **Servo and LCD.** Compiling failed for the connection between the servo and the LCD. The write-up says the team used AI to get around it.
-- **Two interfaces, two inputs.** The write-up calls the code the biggest challenge, because it had to handle two user interfaces and two inputs and needed a lot of micromanaging.
+- **Servo and LCD.** Compiling failed for the connection between the servo and the LCD. The original write-up says the team used AI to get around it.
+- **Two interfaces, two inputs.** The original write-up calls the code the biggest challenge, because it had to handle two user interfaces and two inputs and needed a lot of micromanaging.
 - **Servo twitching.** Too much power was going to the servo, and it twitched.
 - **Photoresistor.** It did not work at first. It was replaced three times.
 - **Hardware.** The team had serious hardware problems that were fixed by soldering.
-- **After reassembly.** The code acted up once everything was put back together. The write-up says a long coding session fixed it.
+- **After reassembly.** The code acted up once everything was put back together. The original write-up says a long coding session fixed it.
 
 ## Tools
 
@@ -118,7 +116,7 @@ The photo below is from May 13, the date shown on the LCD.
 
 ## My part
 
-I was assigned the coding role, and my job was mostly the code. I wrote the Arduino code for the TFT LCD graph and the light detection. That included putting the team's formula into code on April 25, working through the library problems in May, and finishing the code on May 21. I also worked on the hardware, the base 3D model and the rest of the project with my team.
+I was assigned the coding role, and my job was mostly the code. I wrote the Arduino code that uses the team's trigonometric wavelength formula to set the servo's angle and show the calculated wavelength on the TFT LCD. That included putting the formula into code on April 25, working through the library problems in May, and finishing the code on May 21. I also co-authored the team's technical proposal and parts budget, and worked on the hardware, the base 3D model and the rest of the project with my team.
 
 ## What this does not show
 

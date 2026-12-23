@@ -6,12 +6,9 @@ end_date: "2024-05"
 status: "Complete"
 role: "Helped with every part of the build; my group did not divide the work"
 tools: ["PVC pipe", "1-inch in-line sprinkler valve", "Pressure gauge", "Epoxy", "Glue", "Drill"]
-links:
-  - label: "Original write-up"
-    url: "https://dylanracke.wordpress.com/maker-projects/maker-faire-2024/"
 ---
 
-A compressed-air T-shirt cannon built by my group for Maker Faire 2024. The goal was a cheap, easy-to-use way to hand out T-shirts across a large space. The write-up follows the engineering design steps: define the problem, generate concepts, develop a solution and evaluate it. The daily log has nine entries, from April 3 to May 3, 2024.
+A compressed-air T-shirt cannon built by my group for Maker Faire 2024. The goal was a cheap, easy-to-use way to hand out T-shirts across a large space. The original write-up follows the engineering design steps: define the problem, generate concepts, develop a solution and evaluate it. The daily log has nine entries, from April 3 to May 3, 2024.
 
 ## The problem
 
@@ -27,13 +24,13 @@ In general, a compressed-air cannon stores air under pressure in a tank. A valve
 
 ## Design decisions
 
-The write-up lists three things the group still had to settle: the temperature inside the cannon, the size ratio between the barrel and the tank, and the hardener that keeps it together. It also wanted to keep the price down. Its evaluation settles them like this:
+The original write-up lists three things the group still had to settle: the temperature inside the cannon, the size ratio between the barrel and the tank, and the hardener that keeps it together. It also wanted to keep the price down. Its evaluation settles them like this:
 
 - **Ratio:** a barrel-to-tank ratio of 2 to 3, to optimize the launch distance.
 - **Temperature:** below 150 °F, so the tank would not explode.
 - **Hardener:** epoxy, because it is long-lasting and highly durable.
 
-These are the group's conclusions. They came from our own measurements and from teacher recommendations. The write-up and the daily log do not record those measurements, so I cannot show them here.
+These are the group's conclusions. They came from our own measurements and from teacher recommendations. The original write-up and the daily log do not record those measurements, so I cannot show them here.
 
 ## The build
 
@@ -71,7 +68,7 @@ The cannon launched a T-shirt about half a soccer field. That is my estimate, an
 - **PVC pipe:** the group cut, sanded and drilled it, then glued it together.
 - **1-inch in-line sprinkler valve:** the log says it was trimmed on April 3.
 - **Pressure gauge:** the May 3 log slide has a photo of one on the pipe, and the April 5 entry mentions a gauge valve.
-- **Epoxy:** coated on the mid and gauge valve on April 5, then used on the surface to seal air pockets on May 1. The write-up says the group chose it because it is long-lasting and highly durable.
+- **Epoxy:** coated on the mid and gauge valve on April 5, then used on the surface to seal air pockets on May 1. The original write-up says the group chose it because it is long-lasting and highly durable.
 - **Glue:** used to glue the PVC together on April 25. The log does not name the type.
 - **Drill:** the April 15 entry says the group drilled holes into the PVC pipes.
 - **Drain valve and butt stock end:** parts the log says were finished on April 19.
@@ -83,7 +80,7 @@ We did not divide the work in this project. We mostly did everything together, a
 ## What this does not show
 
 - **No precise measurements.** I do not have a measured launch distance. The half-a-soccer-field figure is an estimate.
-- **No saved data.** The 2:3 ratio, the 150 °F limit and the 160 PSI figure came from our own measurements and teacher recommendations. The write-up and the daily log do not keep that data.
+- **No saved data.** The 2:3 ratio, the 150 °F limit and the 160 PSI figure came from our own measurements and teacher recommendations. The original write-up and the daily log do not keep that data.
 - **Pressure.** The May 3 log slide says the cannon was able to reach PSI ranges of up to 160. I do not treat 160 PSI as a safe operating pressure, because PVC pipe is designed for liquids, not compressed air.
 
 ## What I would change

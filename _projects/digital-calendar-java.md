@@ -8,9 +8,6 @@ group: "other"
 role: "Wrote the program"
 tools:
   - "Java"
-links:
-  - label: "Original write-up"
-    url: "https://dylanracke.wordpress.com/other-projects/engineering-performance-standard-projects/"
 ---
 
 A Java program from my high school engineering class. It uses formulas to check whether a date is valid in the Gregorian calendar, which years are leap years, how many days each month has, and which day of the week a date falls on.

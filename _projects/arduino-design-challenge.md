@@ -16,11 +16,11 @@ tools:
 links:
   - label: "Circuit in Tinkercad"
     url: "https://www.tinkercad.com/things/2pe8lYAUVkc-arduino-design-challenge"
-  - label: "Original write-up"
-    url: "https://dylanracke.wordpress.com/arduino-design-challenge-poe/"
 ---
 
 Many car accidents at night happen because the driver cannot see a person or object. The challenge was to find an effective, low-cost solution. My design is a circuit that I built and simulated in Tinkercad Circuits.
+
+I considered three sensor concepts: a flex sensor, a temperature sensor and an ultrasonic distance sensor. The final design uses the ultrasonic distance sensor together with a photoresistor.
 
 **Inputs:** a photoresistor and an ultrasonic distance sensor.
 
@@ -35,5 +35,3 @@ The circuit is meant to alert the driver when an object or person is in front of
 - **Photoresistor:** one of the two inputs. It senses the light level.
 - **Ultrasonic distance sensor:** the other input. It measures how far an object is from the car.
 - **Piezo buzzer and two LEDs:** the outputs that alert the driver.
-
-The notes and screenshots are on the [original write-up](https://dylanracke.wordpress.com/arduino-design-challenge-poe/).

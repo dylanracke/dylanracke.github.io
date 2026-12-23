@@ -4,16 +4,13 @@ summary: "A hard hat design that warns workers of nearby hazards, with a limited
 date: 2026-03-01
 end_date: "2026-05"
 status: "Prototype"
-role: "Vision and embedded C++, prototype planning and construction, presentation, and final documents, on a team of 4"
+role: "Vision and embedded C++, documentation of the selected concept, and the final documents, on a team of 4"
 tools: ["C++", "XIAO ESP32S3 Sense", "OV2640 camera", "Arduino", "Breadboard", "Decision matrix"]
-links:
-  - label: "Original write-up"
-    url: "https://dylanracke.wordpress.com/maker-projects/maker-faire-2026/"
 ---
 
 A hard hat concept from a Project Lead The Way (PLTW) engineering capstone, shown at Maker Faire 2026. Our team of 4 designed a hat that watches for approaching hazards and warns the wearer. The team built a limited prototype of the detection idea, and I worked on its vision side and wrote its embedded C++. It could tell when something was close, but its abilities were very limited.
 
-The team's design document is linked from the original write-up. This page covers the research, the design, and the prototype, including where the prototype fell short.
+This page covers the research, the design, and the prototype, including where the prototype fell short.
 
 ## The problem
 
@@ -86,7 +83,7 @@ The prototype was a small, limited version of the detection idea. It could tell 
 
 It was built with the Seeed Studio XIAO ESP32S3 Sense board and its OV2640 camera, together with an Arduino and a breadboard.
 
-I owned the planning and construction of the prototype. I worked on its vision side and wrote its embedded C++, which is code that runs directly on a small microcontroller board instead of on a computer. A teammate built the buzzer and vibration alert.
+I worked on the prototype's vision side and wrote its embedded C++, which is code that runs directly on a small microcontroller board instead of on a computer. A teammate built the buzzer and vibration alert.
 
 What held it back most was time. The capstone ran in my senior year of high school and started later than planned because of scheduling conflicts, which left little time to build the prototype.
 
@@ -130,4 +127,4 @@ These came from the team's SCAMMPERR brainstorm.
 
 ## My part
 
-The team's role table lists me as primary on prototype planning and construction, presentation planning, and the final project documents. I also documented the selected concept. On the prototype, I worked on the vision side and wrote the embedded C++. A teammate built the buzzer and vibration alert. Other teammates covered research and testing methods, CAD and document control, and communications, scheduling, and visual aids.
+I documented the selected concept and wrote the final project documents. On the prototype, I worked on the vision side and wrote the embedded C++. A teammate built the buzzer and vibration alert. Other teammates covered research and testing methods, CAD and document control, and communications, scheduling, and visual aids.

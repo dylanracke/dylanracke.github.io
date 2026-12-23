@@ -12,12 +12,13 @@ tools:
   - "LEDs"
   - "Buzzer"
   - "Metal bucket"
-links:
-  - label: "Original write-up"
-    url: "https://dylanracke.wordpress.com/maker-projects/arduino-jack-o-lantern/"
 ---
 
-A metal bucket made into a jack-o'-lantern in my class's makerspace project. An Arduino reads a distance sensor, and red and yellow lights and a buzzer turn on when someone is within 90 cm.
+A metal bucket made into a jack-o'-lantern in my class's makerspace project. An Arduino reads a distance sensor, and red and yellow lights and a buzzer turn on when someone is within 90 cm. I also set mine up in my front yard for trick-or-treaters.
+
+## How it works
+
+The Arduino sketch controls a red LED, a yellow LED and a buzzer. It gives the yellow LED a random brightness so that the light flickers. When the distance sensor reads less than 90 cm, the LEDs and the buzzer turn on.
 
 ## Tools
 
@@ -26,5 +27,3 @@ A metal bucket made into a jack-o'-lantern in my class's makerspace project. An 
 - **LEDs:** the red and yellow lights that turn on when someone is within 90 cm.
 - **Buzzer:** sounds at the same time as the lights.
 - **Metal bucket:** a bucket with a face on it, used as the pumpkin.
-
-More photos and notes are on the [original write-up](https://dylanracke.wordpress.com/maker-projects/arduino-jack-o-lantern/).

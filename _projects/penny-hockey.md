@@ -14,9 +14,6 @@ tools:
   - "Arduino (C++)"
   - "16x2 I2C LCD"
   - "Breadboard and pushbuttons"
-links:
-  - label: "Original write-up"
-    url: "https://dylanracke.wordpress.com/maker-projects/penny-hockey-project/"
 ---
 
 This was a class project, and at that point it was the biggest one my class had been given. It took many stages of work: a dimensioned sketch, a 3D model, a laser-engraved tile, woodworking, and a scoreboard that I wired and programmed. It was my favorite project up to then.
@@ -27,7 +24,7 @@ The playing surface is a tile with an emblem engraved into it, set in a wood fra
 
 ## Design
 
-I started with a hand sketch on grid paper (Figure 1). It shows a top view and a side view with dimensions in inches, a call-out for the laser-engraved design, labels for the player positions, and legs on the side view marked as a modification. I then built the 3D model in Autodesk Fusion 360. The parts list is 2 short walls, 2 long walls, 7 players, a base, and a tile. The design brief and research are in the original write-up linked at the top of this page.
+I started with a hand sketch on grid paper (Figure 1). It shows a top view and a side view with dimensions in inches, a call-out for the laser-engraved design, labels for the player positions, and legs on the side view marked as a modification. I then built the 3D model in Autodesk Fusion 360. The parts list is 2 short walls, 2 long walls, 7 players, a base, and a tile. For research I looked at two commercial penny hockey sets, one from Creative Craft House and one from MOEHR BETTER. The first gave me the idea of putting a player in front of each goal as a goalie and of making the pieces symmetrical. The second inspired the hexagonal arrangement of my seven players and the idea of a game logo.
 
 <figure>
   <img src="/assets/img/penny-hockey-sketch.jpg" alt="A hand sketch on grid paper. The top view shows a rectangular frame with a star-shaped emblem in the middle, small circles marking the players, two ovals at the sides, and dimensions in inches. Labels point to the laser-engraved design and the players. The side view below shows the base, the tile and the legs.">
@@ -37,6 +34,8 @@ I started with a hand sketch on grid paper (Figure 1). It shows a top view and a
 ## The tile
 
 The playing surface is a tile. I engraved the emblem into it on a laser engraver (Figure 2), following the call-out in the sketch.
+
+I had used a laser engraver once before, for the face of a wooden Halloween lantern that I made for my house. For that lantern I sketched the face, loaded the design into the engraver, sanded the wood, nailed the six pieces together with a nail gun, and finished it with spray paint.
 
 <figure>
   <img src="/assets/img/penny-hockey-tile-laser.jpg" alt="A tan and gray tile lying on the bed of a laser engraver, with an orange emblem engraved in the middle.">

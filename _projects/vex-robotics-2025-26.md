@@ -4,19 +4,20 @@ summary: "I made the 253-page engineering notebook for VEX V5 team 38535B (Burge
 date: 2025-08-01
 end_date: "2026-05"
 status: "Complete"
-role: "Head of documentation and notebook manager. Helped with the robot's intake mechanisms and autonomous code."
-tools: ["Google Slides", "Canva", "Trianglify", "C++ (PROS)", "Fusion 360", "VEXcode", "VEX V5"]
-links:
-  - label: "Original write-up"
-    url: "https://dylanracke.wordpress.com/vex-robotics-documentation/"
+role: "Head of documentation and notebook manager, and design team lead. Co-led the team and led the Fusion 360 robot design; helped with the intake and PID tuning."
+tools: ["Google Slides", "Canva", "Trianglify", "C++ (PROS)", "Fusion 360", "VEX V5"]
 ---
 
-For the 2025-26 VEX V5 Robotics Competition season (the game was Push Back), I made the digital engineering notebook for my team, 38535B (Burger Bot). It runs 253 pages and records the whole design process: strategy, mechanics, programming, testing, meetings and tournaments. I was head of documentation and notebook manager. I also helped brainstorm and assemble the robot's intake mechanisms and helped with the autonomous-period code.
+For the 2025-26 VEX V5 Robotics Competition season (the game was Push Back), I made the digital engineering notebook for my team, 38535B (Burger Bot). It runs 253 pages and records the whole design process: strategy, mechanics, programming, testing, meetings and tournaments. I was head of documentation and notebook manager, and the design team lead, and I co-led the team. I led the robot's Fusion 360 design, helped brainstorm and assemble its intake mechanisms, and helped tune the closed-loop PID control in the autonomous-period code.
 
 <figure>
   <img src="/assets/img/vex-robotics-2025-26/robot-cad.jpg" alt="Side-view CAD render of the robot design, with six drive wheels at the bottom, an intake at the front and a tall frame holding the scoring mechanism.">
   <figcaption>Figure 1. CAD render of "Final Robot V1", from the mechanics section of the notebook.</figcaption>
 </figure>
+
+## The robot design
+
+As design team lead, I led the Fusion 360 design of the robot in Figure 1. The notebook records its main parts: a six-motor drivetrain, flex-wheel intake rollers, a segmented conveyor and pneumatic mechanisms.
 
 ## What the notebook covers
 
@@ -111,23 +112,29 @@ The records come from the notebook's tournament pages and include elimination ma
 
 **On the robot, as documented in the notebook**
 
-- **C++ with PROS, in VS Code:** the robot's autonomous and driver-control code. I helped with the autonomous-period code.
+- **C++ with PROS, in VS Code:** the robot's autonomous and driver-control code. I helped tune the closed-loop PID control in the autonomous-period code.
+- **Fusion 360:** the robot's CAD, which I led as design team lead.
+- **VEX V5:** the competition platform the robot is built on.
 - **LemLib:** an open-source library for odometry and PID motion control.
 - **V5 sensors:** an inertial sensor, a rotation sensor on the odometry pod, and four distance sensors.
 - **Pneumatics:** pistons for the mid-score mechanism, the match loader and the descore wing.
 
 ## My part
 
+- I co-led the team, which won two Tournament Champion awards and qualified for the state championship.
 - I made the notebook: its theme and layout, the research and design sketches, the meeting notes, and the testing and tournament logs.
 - The first theme had a dark navy center that would have used too much printer ink, so I switched to a whiter page with a faint logo in the center. Before the first tournament I added page numbers and reformatted pages.
 - In March 2026 the team finalized the notebook for the state championship and printed it for the state interview.
-- On the robot, I helped brainstorm and assemble the intake mechanisms for most of the robot's revisions, and I helped with the autonomous-period code.
+- As design team lead, I led the robot's Fusion 360 design.
+- On the robot, I helped brainstorm and assemble the intake mechanisms for most of the robot's revisions, and I helped tune the closed-loop PID control in the autonomous-period code.
 - I also helped other teams in our program with code and mechanics.
 
 ## What the notebook does not show
 
 - It records the team's decisions. It does not say who wrote each part of the code or built each mechanism, so this page does not claim those parts for me beyond what is listed under My part.
 - It logs tuning sessions and failures as they happened. It does not hold success-rate statistics for the autonomous routines, so this page reports none. The notebook itself says not every test was written down individually.
+- **Roles.** The notebook's roles page lists only my documentation title. My other roles, design team lead and co-lead of the team, are not recorded there.
+- **Awards.** The notebook was judged in the state interview. It did not win an award.
 
 ## What I learned
 
