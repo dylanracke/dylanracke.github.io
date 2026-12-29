@@ -134,6 +134,22 @@ h2 { color: var(--navy-deep); font-size: clamp(2.25rem, 4.6vw, 4rem); font-weigh
 .tile-lead .tile-more { margin-top: 0; padding-top: 14px; }
 .tile-lead.no-image { display: block; }
 
+/* a last tile that would sit alone on its row takes the whole row, with the picture beside the text */
+@media (min-width: 62.01rem) {
+  .tiles > .tile:last-child:nth-child(3n+2) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 56px; align-items: center; }
+  .tiles > .tile:last-child:nth-child(3n+2) .tile-title { margin-top: 0; font-size: 2.25rem; letter-spacing: -.03em; }
+  .tiles > .tile:last-child:nth-child(3n+2) .tile-summary { font-size: 1.1875rem; }
+  .tiles > .tile:last-child:nth-child(3n+2) .tile-more { margin-top: 0; padding-top: 14px; }
+  .tiles > .tile:last-child:nth-child(3n+2).no-image { display: block; }
+}
+@media (min-width: 40.01rem) and (max-width: 62rem) {
+  .tiles > .tile:last-child:nth-child(even) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 32px; align-items: center; }
+  .tiles > .tile:last-child:nth-child(even) .tile-title { margin-top: 0; font-size: 2rem; letter-spacing: -.03em; }
+  .tiles > .tile:last-child:nth-child(even) .tile-summary { font-size: 1.125rem; }
+  .tiles > .tile:last-child:nth-child(even) .tile-more { margin-top: 0; padding-top: 14px; }
+  .tiles > .tile:last-child:nth-child(even).no-image { display: block; }
+}
+
 /* other projects: a quiet list */
 .other-section h2 { font-size: clamp(1.875rem, 3.2vw, 2.75rem); }
 .more-list { margin-top: 28px; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
