@@ -1,0 +1,31 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{%- assign everything = site.projects | sort: "date" | reverse -%}
+{%- assign featured = everything | where_exp: "p", "p.group != 'other'" -%}
+{%- assign others = everything | where: "group", "other" -%}
+{%- assign resume = site.static_files | where_exp: "f", "f.path contains 'Dylan_Racke_Resume.pdf'" | first -%}
+# {{ site.title }}
+
+> {{ site.description }} Seeking {{ site.seeking }}
+
+- LinkedIn: {{ site.linkedin_url }}
+- GitHub: https://github.com/{{ site.github_username }}
+{%- if resume %}
+- Resume (PDF): {{ site.url }}{{ site.baseurl }}{{ resume.path }}
+{%- endif %}
+
+## Featured projects
+{% for p in featured %}
+- [{{ p.title }}]({{ site.url }}{{ site.baseurl }}{{ p.url }}): {{ p.summary | strip | strip_newlines }}
+{%- endfor %}
+
+## Other projects
+{% for p in others %}
+- [{{ p.title }}]({{ site.url }}{{ site.baseurl }}{{ p.url }}): {{ p.summary | strip | strip_newlines }}
+{%- endfor %}
+
+## Pages
+- [About]({{ site.url }}{{ site.baseurl }}/about/): Background, school, team roles and activities.
+- [Home]({{ site.url }}{{ site.baseurl }}/): Featured projects, timeline, skills and education.

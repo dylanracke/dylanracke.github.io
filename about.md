@@ -3,7 +3,11 @@ layout: page
 title: About
 permalink: /about/
 ---
-{%- assign resume = site.static_files | where_exp: "f", "f.path contains 'Dylan_Racke_Resume.pdf'" | first -%}
+{%- assign about_photo = site.data.profile.photo | strip -%}
+{%- if about_photo != "" %}
+<figure class="about-photo"><img src="{{ about_photo | relative_url }}" alt="{{ site.data.profile.photo_alt | escape }}" width="220" height="220"></figure>
+{%- endif %}
+
 
 I'm a first-year electrical engineering student at Purdue University, and I expect to graduate in May 2029. I'm interested in embedded systems, digital design, and control systems, and I'm looking for hardware and embedded internships for summer 2027.
 
@@ -20,7 +24,3 @@ I was head of documentation and notebook manager, and design team lead, for my s
 I also built a project for my school's Maker Faire every year from 2023 to 2026. The [projects]({{ '/#projects' | relative_url }}) page lists them, along with smaller projects from my first years of high school.
 
 From May 2024 to August 2026 I worked as a senior swim instructor. I taught swimming and water safety and supervised junior instructors.
-
-## Contact
-
-You can reach me on [LinkedIn]({{ site.linkedin_url }}) or [GitHub](https://github.com/{{ site.github_username }}).{% if resume %} My [resume]({{ resume.path | relative_url }}) is a PDF.{% endif %}
