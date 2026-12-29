@@ -11,9 +11,9 @@ layout: default
   <header class="project-head">
     <p class="crumb"><a href="{{ '/#projects' | relative_url }}">Projects</a>
       {%- if grp == "other" %} / <a href="{{ '/#other' | relative_url }}">{{ other_title }}</a>{% endif %}</p>
-    <h1>{{ page.title }}</h1>
+    <h1>{{ page.title | replace: "'", "&rsquo;" }}</h1>
     {%- if summary != "" %}
-    <p class="lead">{{ summary }}</p>
+    <p class="lead">{{ summary | replace: "'", "&rsquo;" }}</p>
     {%- endif %}
   </header>
 
@@ -26,7 +26,7 @@ layout: default
     <div><dt>Category</dt><dd><span class="badge">Other project</span></dd></div>
     {%- endif %}
     {%- if role != "" %}
-    <div class="wide"><dt>My role</dt><dd>{{ role }}</dd></div>
+    <div class="wide"><dt>My role</dt><dd>{{ role | replace: "'", "&rsquo;" }}</dd></div>
     {%- endif %}
     {%- if page.tools.size > 0 %}
     <div class="wide"><dt>Tools</dt><dd>{{ page.tools | join: ", " }}</dd></div>
@@ -44,7 +44,32 @@ layout: default
   </figure>
   {%- endif %}
 
+  {%- comment -%}
+    Pages with 4 or more sections get a list of links to them, built from the h2 headings in the page itself.
+    The list goes after the opening paragraphs and before the first heading.
+  {%- endcomment -%}
+  {%- assign h2_parts = content | split: "<h2" -%}
+  {%- assign h2_total = h2_parts.size | minus: 1 -%}
   <div class="prose">
+  {%- if h2_total >= 4 %}
+{{ h2_parts | first }}
+  <nav class="toc" aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">On this page</p>
+    <ul>
+      {%- for part in h2_parts offset: 1 -%}
+        {%- assign head = part | split: "</h2>" | first -%}
+        {%- if head contains 'id="' -%}
+          {%- assign hid = head | split: 'id="' | last | split: '"' | first -%}
+          {%- assign label = head | split: ">" | slice: 1, 40 | join: ">" | strip_html | strip -%}
+          <li><a href="#{{ hid }}">{{ label }}</a></li>
+        {%- endif -%}
+      {%- endfor %}
+    </ul>
+  </nav>
+<h2{{ h2_parts | slice: 1, 1000 | join: "<h2" }}
+  {%- else %}
 {{ content }}
+  {%- endif %}
   </div>
+  <p class="back"><a class="btn btn-line" href="{{ '/#projects' | relative_url }}">All projects</a></p>
 </article>
