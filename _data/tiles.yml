@@ -37,6 +37,11 @@
   alt: "Five plots from the MATLAB program: raw signal, filtered signal, envelope with thresholds, hand command, and accuracy against noise"
   fit: cover
 
+- slug: pixel-arcade-jumper
+  image: /assets/img/pixel-arcade-jumper-electronics.jpg
+  alt: "A clear box holding an Arduino-compatible board, breadboards, jumper wires and the top rows of a NeoPixel LED matrix"
+  fit: cover
+
 - slug: maker-faire-2024-t-shirt-cannon
   image: /assets/img/maker-faire-2024-t-shirt-cannon/valve.jpg
   alt: "A black plastic valve part resting on a wooden workbench"
