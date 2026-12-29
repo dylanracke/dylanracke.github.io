@@ -16,7 +16,7 @@ A MATLAB program that takes a noisy, simulated muscle signal and decides when a 
 
 <figure>
   <img src="/assets/img/prosthetic-hand-noise-control/five-panel-figure.png" alt="Five plots on a dark background: a raw noisy signal with five red squeeze markers, the filtered signal, the signal envelope with two dashed threshold lines, the hand command matching the true squeezes, and a line chart of accuracy falling as noise rises.">
-  <figcaption>Figure 1. The program's five-panel figure for a noise level of 0.5, 5 squeezes, and a threshold level of 0.5. The envelope panel shows the close threshold (red dashed) and the open threshold (green dashed).</figcaption>
+  <figcaption>Figure 1. The program&rsquo;s five-panel figure for a noise level of 0.5, 5 squeezes, and a threshold level of 0.5. The envelope panel shows the close threshold (red dashed) and the open threshold (green dashed).</figcaption>
 </figure>
 
 ## The problem

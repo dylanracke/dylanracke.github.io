@@ -66,7 +66,7 @@ The selected concept scored 5 for safety and 5 for ergonomics. Its lowest scores
 
 <figure>
   <img src="/assets/img/smart-hard-hat/design-concept.png" alt="Flow diagram of the design concept. Four brim cameras feed an onboard edge-AI stage that tracks objects and estimates time to impact. If the time to impact is under 1.5 seconds, haptic motors in the headband vibrate on the side of the threat. A battery with a thin-film solar layer is shown as the power source and marked as concept stage.">
-  <figcaption>Figure 1. The team's design concept, drawn for this page from the team's notebook. The prototype did not build all of it.</figcaption>
+  <figcaption>Figure 1. The team&rsquo;s design concept, drawn for this page from the team&rsquo;s notebook. The prototype did not build all of it.</figcaption>
 </figure>
 
 The design has three stages.

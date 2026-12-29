@@ -21,7 +21,7 @@ This is the design from the team's proposal.
 
 <figure>
   <img src="/assets/img/optical-spectrometer/block-diagram.jpg" alt="Hand-drawn block diagram titled Spectrometer. Four boxes: User Interface holds the Elegoo LCD and the Chromebook inputs. Control System holds the servo motor and the LED strip. Sensor holds the photoresistor. Power holds a power supply and a 9V battery. A legend says dashed lines are signal and code, and solid lines are power.">
-  <figcaption>Figure 1. The team's hand-drawn block diagram from the proposal. Dashed lines are signals and code. Solid lines are power.</figcaption>
+  <figcaption>Figure 1. The team&rsquo;s hand-drawn block diagram from the proposal. Dashed lines are signals and code. Solid lines are power.</figcaption>
 </figure>
 
 1. The user types a color on a Chromebook.

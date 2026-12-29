@@ -21,7 +21,7 @@ The project began in 2023. I joined in August 2026 on the mechanical team, in a 
 
 <figure>
   <img src="/assets/img/aesthetic-myoelectric-prosthetic-hand/design-render.jpg" alt="Illustration of the display setup: a dark hand on an angled base, white strings running from the hand to servo motors on a black plate, a green control board, and two electrode pads.">
-  <figcaption>Figure 1. Illustration of the 2026 design on its display base: the hand, the servo plate, a control board, and two electrode pads. Made in BioRender by a teammate and me for the team's display poster.</figcaption>
+  <figcaption>Figure 1. Illustration of the 2026 design on its display base: the hand, the servo plate, a control board, and two electrode pads. Made in BioRender by a teammate and me for the team&rsquo;s display poster.</figcaption>
 </figure>
 
 ## The problem
@@ -44,7 +44,7 @@ A 1.5x scale mock-up hand was built for the electrical subteam to work with. I h
 
 <figure>
   <img src="/assets/img/aesthetic-myoelectric-prosthetic-hand/palm-cad.jpg" alt="CAD view of the palm piece and a separate flat strip with five slots.">
-  <figcaption>Figure 2. CAD view of the 2026 palm and a separate five-slot strip. From the team's display poster.</figcaption>
+  <figcaption>Figure 2. CAD view of the 2026 palm and a separate five-slot strip. From the team&rsquo;s display poster.</figcaption>
 </figure>
 
 ## A change in week 12

@@ -39,7 +39,7 @@ I had used a laser engraver once before, for the face of a wooden Halloween lant
 
 <figure>
   <img src="/assets/img/penny-hockey-tile-laser.jpg" alt="A tan and gray tile lying on the bed of a laser engraver, with an orange emblem engraved in the middle.">
-  <figcaption>Figure 2. The tile on the laser engraver's bed after the emblem was engraved.</figcaption>
+  <figcaption>Figure 2. The tile on the laser engraver&rsquo;s bed after the emblem was engraved.</figcaption>
 </figure>
 
 ## Woodworking

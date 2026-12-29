@@ -60,7 +60,7 @@ These are the team's decisions and results, as written in the notebook.
 
 <figure>
   <img src="/assets/img/vex-robotics-2025-26/autonomous-route.jpg" alt="Black arrows drawn on a field diagram show the robot's path from its starting squares to groups of blocks and to the loaders.">
-  <figcaption>Figure 2. The "8 Left / Right" autonomous plan from the strategy section, drawn on a printout of the game manual's field diagram. The squares are robots.</figcaption>
+  <figcaption>Figure 2. The "8 Left / Right" autonomous plan from the strategy section, drawn on a printout of the game manual&rsquo;s field diagram. The squares are robots.</figcaption>
 </figure>
 
 - The notebook holds three autonomous plans. They aim to gain control of the high goal (6 to 9 blocks). After a game-manual update about blocks crossing the autonomous line, the team took a different approach.
