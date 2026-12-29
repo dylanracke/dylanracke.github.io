@@ -1,0 +1,26 @@
+{%- comment -%}
+  One tile in the featured projects grid on the home page.
+  project = the project, tile = its entry in _data/tiles.yml (may be empty), lead = true for the wide first tile.
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- assign t = include.tile -%}
+{%- assign summary = p.summary | strip -%}
+{%- assign status = p.status | strip -%}
+{%- assign img = t.image | strip -%}
+{%- assign tools = p.tools | slice: 0, 5 -%}
+<li class="tile{% if include.lead %} tile-lead{% endif %}{% if img == "" %} no-image{% endif %}">
+  {%- if img != "" %}
+  <div class="tile-media is-{{ t.fit | default: "cover" }}{% if t.blend %} is-blend{% endif %}">
+    <img src="{{ img | relative_url }}" alt="{{ t.alt | escape }}"{% if include.lead %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+  </div>
+  {%- endif %}
+  <div class="tile-body">
+    <h3 class="tile-title"><a href="{{ p.url | relative_url }}">{{ p.title | replace: "'", "&rsquo;" }}</a></h3>
+    <p class="tile-meta"><span class="tile-dates">{% include dates.html project=p %}</span>{% if status != "" %}{% include status.html status=status %}{% endif %}</p>
+    <p class="tile-summary">{{ summary | replace: "'", "&rsquo;" }}</p>
+    {%- if tools.size > 0 %}
+    <p class="tile-tools">{{ tools | join: ", " }}</p>
+    {%- endif %}
+    <p class="tile-more"><a href="{{ p.url | relative_url }}">Read the write-up<span class="sr-only"> for {{ p.title | replace: "'", "&rsquo;" }}</span></a></p>
+  </div>
+</li>

@@ -1,0 +1,7 @@
+{%- comment -%} One row in the "Other projects" list on the home page. {%- endcomment -%}
+{%- assign p = include.project -%}
+<li class="more-item">
+  <h3 class="more-title"><a href="{{ p.url | relative_url }}">{{ p.title | replace: "'", "&rsquo;" }}</a></h3>
+  <p class="more-dates">{% include dates.html project=p %}</p>
+  <p class="more-summary">{{ p.summary | strip | replace: "'", "&rsquo;" }}</p>
+</li>

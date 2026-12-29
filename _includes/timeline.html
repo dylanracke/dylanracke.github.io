@@ -9,8 +9,10 @@
 {%- assign tl_title = site.data.home.timeline_title | default: "Timeline" -%}
 {%- assign tl_note = site.data.home.timeline_note | default: "Oldest first. Scroll down to move forward through the years. Each bar runs from the month a project started to the month it ended. Solid bars are featured projects and outlined bars are other projects." -%}
 <section class="wrap section tl-section" id="timeline" aria-labelledby="timeline-title">
-  <h2 id="timeline-title">{{ tl_title }}</h2>
-  <p class="hint">{{ tl_note }}</p>
+  <div class="section-head">
+    <h2 id="timeline-title">{{ tl_title }}</h2>
+    <p class="hint">{{ tl_note }}</p>
+  </div>
   <div class="tl" data-timeline>
     <div class="tl-axis" data-axis aria-hidden="true" hidden></div>
     <ol class="tl-years">
@@ -37,14 +39,14 @@
             <span class="tl-node" aria-hidden="true"></span>
             <div class="tl-card">
               <div class="tl-head">
-                <h4 class="tl-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h4>
+                <h4 class="tl-title"><a href="{{ p.url | relative_url }}">{{ p.title | replace: "'", "&rsquo;" }}</a></h4>
                 <p class="tl-dates">{% include dates.html project=p %}</p>
                 {%- if status != "" %}
                 <p class="tl-status">{% include status.html status=status %}</p>
                 {%- endif %}
               </div>
               <div class="tl-body">
-                <p class="tl-summary">{{ summary }}</p>
+                <p class="tl-summary">{{ summary | replace: "'", "&rsquo;" }}</p>
                 {%- if p.tools.size > 0 %}
                 <p class="tl-tools">{{ p.tools | join: ", " }}</p>
                 {%- endif %}

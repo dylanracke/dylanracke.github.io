@@ -2,12 +2,12 @@
 {%- assign li = site.linkedin_url | strip -%}
 {%- assign seeking = site.seeking | strip -%}
 {%- assign school = site.school | strip -%}
-<footer class="foot">
+<footer class="site-footer">
   <section class="contact" aria-labelledby="contact-h">
     <div class="wrap contact-inner">
       <div class="contact-text">
         <h2 id="contact-h">Contact</h2>
-        <p>{% if li != "" %}The best way to reach me is LinkedIn.{% else %}You can find me online.{% endif %}{% if seeking != "" %} Looking for: {{ seeking }}{% endif %}</p>
+        <p>{% if li != "" %}The best way to reach me is LinkedIn.{% else %}You can find me online.{% endif %}{% if seeking != "" %} I&rsquo;m seeking {{ seeking }}{% endif %}</p>
       </div>
       <div class="contact-links">{% include links.html kind="band" %}</div>
     </div>
