@@ -1,8 +1,8 @@
 ---
 title: "Arduino Design Challenge"
-summary: "A Tinkercad design that warns a driver about an object ahead at night, using a photoresistor, an ultrasonic sensor, a buzzer, and two LEDs."
-date: 2024-10-01
-end_date: "2024-10"
+summary: "My Tinkercad design warns a driver about an object ahead at night, using a photoresistor, an ultrasonic sensor, a buzzer, and two LEDs."
+date: 2023-10-01
+end_date: "2023-10"
 status: "Design"
 group: "other"
 role: "Individual design challenge: problem, concepts, circuit, and evaluation"
@@ -18,7 +18,7 @@ links:
     url: "https://www.tinkercad.com/things/2pe8lYAUVkc-arduino-design-challenge"
 ---
 
-Many car accidents at night happen because the driver cannot see a person or object. The challenge was to find an effective, low-cost solution. My design is a circuit that I built and simulated in Tinkercad Circuits.
+Many car accidents at night happen because the driver cannot see a person or object. I set out to find an effective, low-cost solution. My design is a circuit that I built and simulated in Tinkercad Circuits.
 
 I considered three sensor concepts: a flex sensor, a temperature sensor and an ultrasonic distance sensor. The final design uses the ultrasonic distance sensor together with a photoresistor.
 
@@ -30,7 +30,7 @@ The circuit is meant to alert the driver when an object or person is in front of
 
 ## Tools
 
-- **Tinkercad Circuits:** used to build and simulate the prototype. The circuit is linked above.
+- **Tinkercad Circuits:** where I built and simulated the prototype. The circuit is linked above.
 - **Arduino:** the controller the circuit is built around.
 - **Photoresistor:** one of the two inputs. It senses the light level.
 - **Ultrasonic distance sensor:** the other input. It measures how far an object is from the car.

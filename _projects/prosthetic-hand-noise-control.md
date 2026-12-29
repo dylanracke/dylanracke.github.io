@@ -12,11 +12,11 @@ links:
     url: "https://github.com/dylanracke/dylanracke.github.io/tree/main/code/prosthetic-hand-noise-control"
 ---
 
-A MATLAB program that takes a noisy, simulated muscle signal and decides when a prosthetic hand should open or close.
+This was my individual project for Purdue's first-year engineering MATLAB course: a program that takes a noisy, simulated muscle signal and decides when a prosthetic hand should open or close.
 
 <figure>
   <img src="/assets/img/prosthetic-hand-noise-control/five-panel-figure.png" alt="Five plots on a dark background: a raw noisy signal with five red squeeze markers, the filtered signal, the signal envelope with two dashed threshold lines, the hand command matching the true squeezes, and a line chart of accuracy falling as noise rises.">
-  <figcaption>Figure 1. The program&rsquo;s five-panel figure for a noise level of 0.5, 5 squeezes, and a threshold level of 0.5. The envelope panel shows the close threshold (red dashed) and the open threshold (green dashed).</figcaption>
+  <figcaption>Figure 1. My program&rsquo;s five-panel figure for a noise level of 0.5, 5 squeezes, and a threshold level of 0.5. The envelope panel shows the close threshold (red dashed) and the open threshold (green dashed).</figcaption>
 </figure>
 
 ## The problem
@@ -25,7 +25,7 @@ Prosthetic hands read the small electrical signal a muscle makes when it tighten
 
 ## How it works
 
-1. The program generates a fake EMG signal with noise, hum, drift, and bursts of activity at known times. The bursts stand in for squeezes.
+1. My program generates a fake EMG signal with noise, hum, drift, and bursts of activity at known times. The bursts stand in for squeezes.
 2. It filters the signal in the frequency domain with `fft` and `ifft`, keeping 20 to 450 Hz and removing the hum.
 3. It takes the absolute value, so the negative swings count as signal, and smooths the result with `movmean` to get an envelope. The envelope is a smooth curve of how strong the signal is.
 4. Two thresholds decide the command. A higher one closes the hand and a lower one opens it. Using two keeps the output from flickering at high noise.
@@ -62,9 +62,9 @@ The program is one main script and six functions, each in its own file. To run i
 
 ## Results
 
-With a noise level of 0.5, 5 squeezes, and a threshold level of 0.5, the program scored 98.4% accuracy. It detected all 5 squeezes and produced no extra close events. The close threshold was 0.608 and the open threshold was 0.502. The program labels 95% or higher "Excellent".
+With a noise level of 0.5, 5 squeezes, and a threshold level of 0.5, my program scored 98.4% accuracy. It detected all 5 squeezes and produced no extra close events. The close threshold was 0.608 and the open threshold was 0.502. The program labels 95% or higher "Excellent".
 
-The stress test averages five simulated recordings at each noise level:
+In the stress test, I averaged five simulated recordings at each noise level:
 
 | Noise level | Average accuracy |
 | --- | --- |
@@ -80,11 +80,11 @@ Accuracy stays near 98% up to a noise level of 1, then falls to 82.1% at a noise
 
 ## What went wrong
 
-My copy of MATLAB did not have the Signal Processing Toolbox, so the usual filter functions were not available. The filter uses only core functions instead.
+My copy of MATLAB did not have the Signal Processing Toolbox, so the usual filter functions were not available. I used a filter built only from core functions instead.
 
-## What this does not show
+## What I did not test
 
-All of the data is simulated, and the filter was built for the noise I generated. A good score here does not show it would work on a real user. This is a standalone simulation. It is not part of the [EPICS hand](/projects/aesthetic-myoelectric-prosthetic-hand/), and it has not been tried on real muscle signals.
+All of my data is simulated, and the filter was built for the noise I generated. I have not tried it on real muscle signals, so a good score here does not mean it would work on a real user. This is a standalone simulation, separate from my work on the [EPICS hand](/projects/aesthetic-myoelectric-prosthetic-hand/).
 
 ## What I would change
 

@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Arduino"
-summary: "Seven starter circuits from an Arduino kit, from a blinking LED to a Simon Says game and a distance sensor."
+summary: "I built seven starter circuits from an Arduino kit, from a blinking LED to a Simon Says game and a distance sensor."
 date: 2022-08-01
 end_date: "2022-08"
 status: "Complete"

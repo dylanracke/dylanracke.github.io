@@ -1,6 +1,6 @@
 ---
 title: "Arduino Jack-o'-Lantern"
-summary: "A bucket jack-o'-lantern whose lights and buzzer turn on when someone comes within 90 cm."
+summary: "I built a bucket jack-o'-lantern whose lights and buzzer turn on when someone comes within 90 cm."
 date: 2022-10-01
 end_date: "2022-10"
 status: "Complete"
@@ -14,7 +14,7 @@ tools:
   - "Metal bucket"
 ---
 
-A metal bucket made into a jack-o'-lantern in my class's makerspace project. An Arduino reads a distance sensor, and red and yellow lights and a buzzer turn on when someone is within 90 cm. I also set mine up in my front yard for trick-or-treaters.
+I made a metal bucket into a jack-o'-lantern for my class's makerspace project. An Arduino reads a distance sensor, and red and yellow lights and a buzzer turn on when someone is within 90 cm. I also set mine up in my front yard for trick-or-treaters.
 
 ## How it works
 

@@ -24,16 +24,16 @@ The playing surface is a tile with an emblem engraved into it, set in a wood fra
 
 ## Design
 
-I started with a hand sketch on grid paper (Figure 1). It shows a top view and a side view with dimensions in inches, a call-out for the laser-engraved design, labels for the player positions, and legs on the side view marked as a modification. I then built the 3D model in Autodesk Fusion 360. The parts list is 2 short walls, 2 long walls, 7 players, a base, and a tile. For research I looked at two commercial penny hockey sets, one from Creative Craft House and one from MOEHR BETTER. The first gave me the idea of putting a player in front of each goal as a goalie and of making the pieces symmetrical. The second inspired the hexagonal arrangement of my seven players and the idea of a game logo.
+I started with a hand sketch on grid paper (Figure 1). It shows a top view and a side view with dimensions in inches, a call-out for the laser-engraved design, labels for the player positions, and legs on the side view marked as a modification. I then built the 3D model in Autodesk Fusion 360. My parts list was 2 short walls, 2 long walls, 7 players, a base, and a tile. For research I looked at two commercial penny hockey sets, one from Creative Craft House and one from MOEHR BETTER. The first gave me the idea of putting a player in front of each goal as a goalie and of making the pieces symmetrical. The second inspired the hexagonal arrangement of my seven players and the idea of a game logo.
 
 <figure>
   <img src="/assets/img/penny-hockey-sketch.jpg" alt="A hand sketch on grid paper. The top view shows a rectangular frame with a star-shaped emblem in the middle, small circles marking the players, two ovals at the sides, and dimensions in inches. Labels point to the laser-engraved design and the players. The side view below shows the base, the tile and the legs.">
-  <figcaption>Figure 1. The original sketch. It marks the laser-engraved design and the players in the top view, and the base, the tile and the legs in the side view.</figcaption>
+  <figcaption>Figure 1. My original sketch. It marks the laser-engraved design and the players in the top view, and the base, the tile and the legs in the side view.</figcaption>
 </figure>
 
 ## The tile
 
-The playing surface is a tile. I engraved the emblem into it on a laser engraver (Figure 2), following the call-out in the sketch.
+The playing surface is a tile. I engraved the emblem into it on a laser engraver (Figure 2), following the call-out in my sketch.
 
 I had used a laser engraver once before, for the face of a wooden Halloween lantern that I made for my house. For that lantern I sketched the face, loaded the design into the engraver, sanded the wood, nailed the six pieces together with a nail gun, and finished it with spray paint.
 
@@ -44,7 +44,7 @@ I had used a laser engraver once before, for the face of a wooden Halloween lant
 
 ## Woodworking
 
-The tile sits in a wood frame. I cut the wood on a miter saw, set the tile into the frame, and drilled the holes in the playing surface on a drill press. The finished frame has a reddish-brown finish (Figure 3). Underneath there is a flat base board, and small wood blocks on the corners act as legs, the change marked in the sketch. The dowel players are wood too, and the scoreboard's LCD is mounted in a wood panel at the edge of the frame (Figure 4).
+The tile sits in a wood frame. I cut the wood on a miter saw, set the tile into the frame, and drilled the holes in the playing surface on a drill press. The finished frame has a reddish-brown finish (Figure 3). Underneath there is a flat base board, and small wood blocks on the corners act as legs, the change I marked in my sketch. The dowel players are wood too, and the scoreboard's LCD is mounted in a wood panel at the edge of the frame (Figure 4).
 
 <figure>
   <img src="/assets/img/penny-hockey-frame.jpg" alt="The finished tile in a reddish-brown wood frame, lying on a patterned carpet. The engraved emblem is in the middle with small holes around it, and there is a larger hole near each end.">
