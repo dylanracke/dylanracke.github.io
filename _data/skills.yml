@@ -1,0 +1,24 @@
+# Skills on the home page. This is the same list as your resume, in the same words.
+# Do not add a skill here that is not on your resume.
+
+- group: "Programming"
+  items:
+    - "C/C++"
+    - "Python"
+    - "MATLAB"
+    - "Java"
+
+- group: "Hardware and embedded"
+  items:
+    - "Embedded Firmware (Arduino, ESP32)"
+    - "Oscilloscope"
+    - "Multimeter"
+    - "Hardware Testing"
+    - "Sensor Integration"
+    - "Closed-Loop Feedback Control"
+
+- group: "Tools and documentation"
+  items:
+    - "CAD (Fusion 360)"
+    - "Technical Documentation"
+    - "Git/GitHub"

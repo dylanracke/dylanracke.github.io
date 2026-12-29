@@ -1,0 +1,11 @@
+# Your photo for the top of the home page.
+#
+# For now leave "photo" empty. The photo space then does not show at all.
+#
+# When you have a photo:
+#   1. Upload it to assets/img/ (for example assets/img/dylan.jpg).
+#   2. Put its path between the quotation marks on the "photo" line below.
+#   3. Commit. A rounded square photo appears next to the greeting.
+
+photo: ""
+photo_alt: "Portrait of Dylan Racke"

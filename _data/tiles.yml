@@ -1,0 +1,48 @@
+# The picture on each featured project's tile on the home page, and the order of the tiles.
+# The first entry is the wide tile at the top. The rest follow in this order, three to a row.
+#
+# slug   the file name of the project in _projects, without .md
+# image  the picture. It must be a picture that is already on its project page.
+# alt    what the picture shows, in one short sentence, for people who cannot see it
+# fit    contain = the whole picture inside the tile (for diagrams)
+#        cover   = the picture fills the tile and the edges are cropped (for photos)
+# blend  yes = a white picture background melts into the tile color (only for diagrams with a white background)
+#
+# A featured project that is not listed here still shows up, after these, as a tile without a picture.
+
+- slug: smart-hard-hat
+  image: /assets/img/smart-hard-hat/design-concept.png
+  alt: "Design concept diagram for the Smart Hard Hat: detect, process, alert and power stages"
+  fit: contain
+  blend: yes
+
+- slug: aesthetic-myoelectric-prosthetic-hand
+  image: /assets/img/aesthetic-myoelectric-prosthetic-hand/design-render.jpg
+  alt: "Illustration of the prosthetic display hand on its angled base with servos, a control board and two electrode pads"
+  fit: contain
+  blend: yes
+
+- slug: vex-robotics-2025-26
+  image: /assets/img/vex-robotics-2025-26/robot-cad.jpg
+  alt: "Side-view CAD render of the VEX robot with six drive wheels, a front intake and a tall scoring frame"
+  fit: cover
+
+- slug: optical-spectrometer
+  image: /assets/img/optical-spectrometer/lcd-test-screen.jpg
+  alt: "TFT LCD from the spectrometer prototype showing a test screen"
+  fit: cover
+
+- slug: prosthetic-hand-noise-control
+  image: /assets/img/prosthetic-hand-noise-control/five-panel-figure.png
+  alt: "Five plots from the MATLAB program: raw signal, filtered signal, envelope with thresholds, hand command, and accuracy against noise"
+  fit: cover
+
+- slug: maker-faire-2024-t-shirt-cannon
+  image: /assets/img/maker-faire-2024-t-shirt-cannon/valve.jpg
+  alt: "A black plastic valve part resting on a wooden workbench"
+  fit: cover
+
+- slug: penny-hockey
+  image: /assets/img/penny-hockey-scoreboard.jpg
+  alt: "A 16 by 2 character LCD in a wood panel above a breadboard with two pushbuttons, used as the scoreboard"
+  fit: cover

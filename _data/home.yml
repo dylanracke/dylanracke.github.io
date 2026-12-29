@@ -1,14 +1,15 @@
 # The words on the home page. Change the text between the quotation marks.
 # Keep the dash at the start of each line and the two spaces in front of it.
 
-# The Description section. One paragraph per line.
+# The About section. One paragraph per line.
 description:
   - "I'm a first-year electrical engineering student at Purdue University. I'm interested in embedded systems, digital design, and control systems."
   - "At Purdue I am on the mechanical team of a BME student team in the EPICS program, working on a muscle-controlled prosthetic hand for display. I am also an internal cabinet member within the Society of Asian Scientists & Engineers, Purdue Chapter."
-  - "In high school I built a project for my school's Maker Faire every year from 2023 to 2026 and was part of its VEX robotics program. The tables below list each project with its tools and a short summary. Other projects are in their own section at the end."
+  - "In high school I built a project for my school's Maker Faire every year from 2023 to 2026 and was part of its VEX robotics program. The projects above show each one with its tools and a short summary. Other projects are listed after them."
 
-# The Features section. One short line per feature.
+# The list next to it. One short line per item.
 # Only list something if one of your project pages shows it.
+features_title: "Hands-on work"
 features:
   - "Arduino projects that sense distance and light and drive LEDs and a buzzer"
   - "Arduino code that turns a wavelength formula into a servo angle and shows the calculated wavelength on an LCD, on a team-built spectrometer"
@@ -20,12 +21,14 @@ features:
 
 # The two project sections on the home page.
 # A project is featured unless its file has the line  group: "other"
+# The order of the featured tiles is set in _data/tiles.yml
 featured_title: "Featured projects"
-featured_note: "Newest first. Select a project name to open its write-up."
+featured_note: "Select a project to read its write-up. The timeline below lists every project."
 other_title: "Other projects"
 other_note: "Other programs, builds and designs, newest first."
 
-# The text printed on the chip in Figure 1. Keep each line short.
-chip:
-  - "DRACKE"
-  - "EE-2029"
+# Education. Keep it the same as your resume.
+education:
+  school: "Purdue University"
+  degree: "B.S. in Electrical Engineering"
+  dates: "Aug\u00a02026 \u2013 Expected May\u00a02029"
